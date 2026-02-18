@@ -1,0 +1,94 @@
+@use "../../variables" as *;
+
+.category-grid-wrapper {
+    padding: 100px 0;
+    background: #fff;
+
+    @media screen and (max-width: $breakpoint-md) {
+        padding: 64px 0;
+    }
+
+    .category-card {
+        display: block;
+        background: #f8f9fa;
+        border-radius: 20px;
+        padding: 30px;
+        text-decoration: none;
+        color: inherit;
+        height: 100%;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        position: relative;
+        overflow: hidden;
+
+        &:hover {
+            background: #121212;
+            color: #fff;
+            transform: translateY(-10px);
+
+            .img-box img {
+                transform: scale(1.1);
+            }
+
+            .arrow {
+                transform: translateX(5px);
+                opacity: 1;
+            }
+
+            .list-links li {
+                color: rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        .img-box {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.6s ease;
+            }
+        }
+
+        .info {
+            h3 {
+                font-family: $font-family-secondary;
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+            p {
+                font-size: 14px;
+                color: #666;
+                margin-bottom: 20px;
+                color: inherit;
+            }
+
+            .list-links {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    font-size: 13px;
+                    padding: 4px 0;
+                    color: #888;
+                    transition: color 0.3s;
+                }
+            }
+        }
+
+        .arrow {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 24px;
+            opacity: 0.3;
+            transition: all 0.3s;
+        }
+    }
+}

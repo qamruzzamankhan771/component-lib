@@ -1,0 +1,366 @@
+.simmr-title-56 {
+  color: #fff;
+  font-size: 56px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: -1.12px;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+@media screen and (max-width: 767px) {
+  .simmr-title-56 {
+    font-size: 36px;
+  }
+}
+
+.simmr-title-40 {
+  color: #151515;
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+@media screen and (max-width: 767px) {
+  .simmr-title-40 {
+    font-size: 30px;
+  }
+}
+
+.simmr-title-32 {
+  color: #151515;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+
+.simmr-title-18 {
+  color: #151515;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+
+.simmr-paragraph-16 {
+  color: #151515;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 170%;
+  margin: 0;
+}
+
+.simmr-paragraph-20 {
+  color: #151515;
+  text-align: center;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  margin: 0;
+}
+
+.simmr-btn-global {
+  display: inline-flex;
+  height: 52px;
+  padding: 19px 55px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: #151515;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.simmr-btn-global:hover {
+  background: #333;
+  color: #fff;
+}
+.simmr-btn-global.stockBlack {
+  background: transparent;
+  border: 1px solid #151515;
+  color: #151515;
+}
+.simmr-btn-global.stockBlack:hover {
+  background: #151515;
+  color: #fff;
+}
+
+.header__section {
+  background: #f9f1e7;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1024;
+}
+.header__section .navbar-brand {
+  padding: 0px;
+}
+.header__section .navbar-brand img {
+  height: 20px;
+  width: 120px;
+  object-fit: cover;
+}
+.header__section .country_ct_wrap {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+@media screen and (min-width: 991px) {
+  .header__section .country_ct_wrap {
+    display: flex;
+    order: 5;
+  }
+}
+.header__section .country_ct_wrap .contactus__btn {
+  border-radius: 50px;
+  background: #151515;
+  color: #fff;
+  text-align: center;
+  font-family: "Roundo", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  padding: 8px 16px;
+}
+.header__section .navbar {
+  padding-block: 14px;
+}
+@media screen and (max-width: 991px) {
+  .header__section .navbar {
+    padding: 25px 16px;
+  }
+}
+@media screen and (max-width: 340px) {
+  .header__section .navbar {
+    padding: 25px 0px;
+  }
+}
+.header__section .navbar .navbar-nav {
+  width: 100%;
+  justify-content: center;
+  gap: 32px;
+}
+@media screen and (max-width: 991px) {
+  .header__section .navbar .navbar-nav {
+    gap: 0px;
+    padding-block: 36px 20px;
+  }
+}
+.header__section .navbar .navbar-nav .nav-item .nav-link {
+  color: #151515;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  padding: 0px;
+  position: relative;
+}
+@media screen and (max-width: 991px) {
+  .header__section .navbar .navbar-nav .nav-item .nav-link {
+    padding-block: 12px;
+  }
+}
+.header__section .navbar .navbar-nav .nav-item .nav-link:hover {
+  color: #151515;
+}
+.header__section .navbar .navbar-nav .nav-item .nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: url("/assets/img/simmr/header/arrow-right.svg") no-repeat;
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media screen and (min-width: 991px) {
+  .header__section .navbar .navbar-nav .nav-item .nav-link::after {
+    display: none;
+  }
+}
+.header__section .navbar-toggler {
+  position: relative;
+  border: none;
+  height: 24px;
+  width: 24px;
+}
+.header__section .navbar-toggler:focus-visible {
+  border: none;
+  outline: none;
+}
+.header__section .navbar-toggler:focus {
+  box-shadow: none;
+}
+.header__section .navbar-toggler::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: url("/assets/img/simmr/header/menu.svg") no-repeat;
+  height: 100%;
+  width: 100%;
+}
+.header__section .navbar-toggler[aria-expanded=true]::before {
+  background: url("/assets/img/simmr/header/cross.svg") no-repeat;
+}
+.header__section .country {
+  position: relative;
+}
+@media screen and (max-width: 1023px) {
+  .header__section .country {
+    display: none;
+  }
+}
+.header__section .country.mobile__country {
+  display: block;
+}
+@media screen and (min-width: 1024px) {
+  .header__section .country.mobile__country {
+    display: none;
+  }
+}
+.header__section .country.mobile__country .country__flag::after {
+  top: 0px;
+  transform: rotate(-90deg);
+}
+.header__section .country.mobile__country .country__flag.rotateimg::after {
+  transform: rotate(0deg);
+  top: 0px;
+}
+.header__section .country .country__flag {
+  width: 54px;
+  background: #f9f1e7;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+@media screen and (max-width: 1023px) {
+  .header__section .country .country__flag {
+    width: 100%;
+    gap: 10px;
+    background: none !important;
+  }
+}
+.header__section .country .country__flag .flag {
+  width: 19px;
+  height: 14px;
+}
+.header__section .country .country__flag::after {
+  content: "";
+  position: absolute;
+  right: 0px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: url("/assets/img/simmr/header/arrow-down.svg") no-repeat;
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
+}
+.header__section .country .country__flag.rotateimg::after {
+  transform: rotate(180deg);
+  top: 0px;
+}
+.header__section .country__dropdown {
+  position: absolute;
+  top: 174%;
+  left: -78%;
+  width: 138px;
+  background: #fff;
+  padding: 10px;
+  display: none;
+  z-index: 1024;
+}
+@media screen and (max-width: 1023px) {
+  .header__section .country__dropdown {
+    position: relative;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    padding: 10px 0px;
+    margin-top: 16px;
+    border-top: 1px solid #cbcbcb;
+    background-color: transparent;
+  }
+}
+.header__section .country__dropdown span {
+  color: #151515;
+  text-align: center;
+  font-family: "Roundo", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #cbcbcb;
+  display: inline-flex;
+  width: 100%;
+}
+.header__section .country__dropdown .country__radio,
+.header__section .country__dropdown .mob_radio {
+  padding-top: 16px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.header__section .country__dropdown .country__radio label,
+.header__section .country__dropdown .mob_radio label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+}
+.header__section .country__dropdown .country__radio label span,
+.header__section .country__dropdown .mob_radio label span {
+  display: inline-flex;
+  padding-bottom: 0px;
+  border: none;
+}
+.header__section .country__dropdown .country__radio label::before,
+.header__section .country__dropdown .mob_radio label::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0px;
+  background: url("/assets/img/simmr/header/circle.svg") no-repeat;
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+.header__section .country__dropdown .country__radio input[type=radio],
+.header__section .country__dropdown .mob_radio input[type=radio] {
+  display: none;
+  position: absolute;
+  right: 0px;
+}
+.header__section .country__dropdown .country__radio input[type=radio]:checked + label::before,
+.header__section .country__dropdown .mob_radio input[type=radio]:checked + label::before {
+  background: url("/assets/img/simmr/header/check-circle.svg") no-repeat;
+}
+.header__section .country__dropdown.dropactive {
+  display: block;
+}

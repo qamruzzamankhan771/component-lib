@@ -1,0 +1,108 @@
+<section class="titmeline__slider___wrapper" id="legacyTimeline">
+    <div class="container">
+        <h2 class="title42 txtDark text-center mb-4">A Legacy of Firsts. A Future of Design.</h2>
+        <p class="font_20 txtDarkLight text-center mb-5">What began as a quiet rebellion became a nationwide movement.
+        </p>
+
+        <div class="row align-items-center">
+            <div class="col-12 col-md-12 col-lg-5">
+                <div class="timeline_left">
+                    <div class="tab_column_details">
+                        <div class="tabContent active" data-tab="1">
+                            <h3>2012</h3>
+                            <h4>Fanzart is born: introducing India’s first luxury ceiling fan brand.</h4>
+                        </div>
+                        <div class="tabContent" data-tab="2">
+                            <h3>2016</h3>
+                            <h4>Revolutionizing air with the first noiseless BLDC motors in luxury fans.</h4>
+                        </div>
+                        <div class="tabContent" data-tab="3">
+                            <h3>2025</h3>
+                            <h4>Form meets Intelligence: A new era of sculpted fan design.</h4>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="prevTimeline" class="navBtnPrev">
+                            <span class="arrow-icon">←</span>
+                        </button>
+                        <button id="nextTimeline" class="navBtnNext">
+                            <span class="arrow-icon">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-12 col-lg-6 offset-lg-1">
+                <div class="tab_column_img">
+                    <div class="tabContent active" data-tab="1">
+                        <div class="img">
+                            <img src="assets/img/about/timeline/1.png" alt="2012" />
+                            <div class="overlay"></div>
+                        </div>
+                    </div>
+                    <div class="tabContent" data-tab="2">
+                        <div class="img">
+                            <img src="assets/img/about/timeline/2.webp" alt="2016" />
+                            <div class="overlay"></div>
+                        </div>
+                    </div>
+                    <div class="tabContent" data-tab="3">
+                        <div class="img">
+                            <img src="assets/img/about/timeline/3.webp" alt="2025" />
+                            <div class="overlay"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline_buttons mt-5">
+            <button class="tabBtn active" data-tab="1">2012</button>
+            <button class="tabBtn" data-tab="2">2016</button>
+            <button class="tabBtn" data-tab="3">2025</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.getElementById('legacyTimeline');
+            const tabButtons = root.querySelectorAll(".tabBtn");
+            const tabContents = root.querySelectorAll(".tabContent");
+            const nextBtn = root.querySelector("#nextTimeline");
+            const prevBtn = root.querySelector("#prevTimeline");
+            let currentIndex = 0;
+
+            function setActiveTab(index) {
+                currentIndex = index;
+                const tabId = tabButtons[index].dataset.tab;
+
+                tabButtons.forEach((btn, i) => btn.classList.toggle("active", i === index));
+                tabContents.forEach(content => {
+                    if (content.dataset.tab === tabId) {
+                        content.classList.add("active");
+                    } else {
+                        content.classList.remove("active");
+                    }
+                });
+
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === tabButtons.length - 1;
+            }
+
+            tabButtons.forEach((btn, index) => {
+                btn.addEventListener("click", () => setActiveTab(index));
+            });
+
+            nextBtn.addEventListener("click", () => {
+                if (currentIndex < tabButtons.length - 1) setActiveTab(currentIndex + 1);
+            });
+
+            prevBtn.addEventListener("click", () => {
+                if (currentIndex > 0) setActiveTab(currentIndex - 1);
+            });
+
+            setActiveTab(0);
+        })();
+    </script>
+</section>

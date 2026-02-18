@@ -1,0 +1,237 @@
+.simmr-title-56 {
+  color: #fff;
+  font-size: 56px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: -1.12px;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+@media screen and (max-width: 767px) {
+  .simmr-title-56 {
+    font-size: 36px;
+  }
+}
+
+.simmr-title-40 {
+  color: #151515;
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+@media screen and (max-width: 767px) {
+  .simmr-title-40 {
+    font-size: 30px;
+  }
+}
+
+.simmr-title-32 {
+  color: #151515;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+
+.simmr-title-18 {
+  color: #151515;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+  font-family: "Roundo", sans-serif;
+}
+
+.simmr-paragraph-16 {
+  color: #151515;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 170%;
+  margin: 0;
+}
+
+.simmr-paragraph-20 {
+  color: #151515;
+  text-align: center;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  margin: 0;
+}
+
+.simmr-btn-global {
+  display: inline-flex;
+  height: 52px;
+  padding: 19px 55px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: #151515;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.simmr-btn-global:hover {
+  background: #333;
+  color: #fff;
+}
+.simmr-btn-global.stockBlack {
+  background: transparent;
+  border: 1px solid #151515;
+  color: #151515;
+}
+.simmr-btn-global.stockBlack:hover {
+  background: #151515;
+  color: #fff;
+}
+
+.cook__section {
+  padding-block: 120px;
+}
+@media screen and (max-width: 991px) {
+  .cook__section {
+    padding-block: 70px;
+  }
+}
+.cook__section h2 {
+  text-align: center;
+}
+@media screen and (max-width: 991px) {
+  .cook__section h2 {
+    font-size: 32px;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+}
+.cook__section .swiper__wrapper {
+  padding-top: 82px;
+}
+@media screen and (max-width: 991px) {
+  .cook__section .swiper__wrapper {
+    padding-top: 50px;
+  }
+}
+.cook__section .swiper__wrapper .cook_swiper {
+  width: 100%;
+}
+@media screen and (max-width: 991px) {
+  .cook__section .swiper__wrapper .cook_swiper .swiper-wrapper {
+    padding-bottom: 44px;
+  }
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide {
+  transition: all 0.3s ease;
+  height: 360px;
+  position: relative;
+  border-radius: 8px;
+}
+@media screen and (min-width: 991px) {
+  .cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide {
+    width: auto !important;
+    flex-shrink: 0;
+  }
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide .video_btn_wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide .video_btn_wrap .pause_btn {
+  display: none;
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide .video_btn_wrap .play_btn,
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide .video_btn_wrap .pause_btn {
+  height: 44px;
+  width: 44px;
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 32.03%, #000 100%);
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+@media screen and (min-width: 991px) {
+  .cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide:not(:hover) {
+    flex: 0.6 1;
+  }
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide .video_content {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0px 29px 29px 29px;
+  display: none;
+  z-index: 5;
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide .video_content p {
+  color: #fff;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 170%;
+  max-width: 440px;
+  text-align: left;
+  margin: 0px;
+}
+@media screen and (min-width: 991px) {
+  .cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide:hover {
+    flex: 1.4 1;
+  }
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide:hover .video_content {
+  display: block;
+}
+@media screen and (max-width: 991px) {
+  .cook__section .swiper__wrapper .cook_swiper .swiper-wrapper .swiper-slide.swiper-slide-active .video_content {
+    display: block;
+  }
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-pagination {
+  bottom: 0px;
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-pagination-bullet {
+  height: 4px;
+  width: 16px;
+  opacity: 0.5;
+  background: #c9a471;
+  border-radius: 0px;
+}
+.cook__section .swiper__wrapper .cook_swiper .swiper-pagination-bullet-active {
+  background: #c9a471;
+  width: 32px;
+  opacity: 1;
+}

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Builder - Component Lib</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/component-icon.svg">
+    <link rel="stylesheet" href="assets/js/vendor/css/bootstrap.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=roundo@300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #346EF1;
+            --secondary: #2c4143;
+            --bg-light: #f4f7f9;
+            --border: #e5e7eb;
+            --sidebar-width: 300px;
+            --inspector-width: 320px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            background: transparent;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* MODERN BACKGROUND ANIMATIONS */
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: #fff;
+            filter: blur(100px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .mesh-ball {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            animation: moveAround 25s infinite linear alternate;
+        }
+
+        .ball-1 {
+            background: linear-gradient(135deg, #346ef1, #6366f1);
+            top: -10%;
+            left: -10%;
+            opacity: 0.5;
+        }
+
+        .ball-2 {
+            background: linear-gradient(135deg, #efecd6, #fde68a);
+            bottom: -10%;
+            right: -10%;
+            opacity: 0.6;
+            animation-delay: -5s;
+        }
+
+        .ball-3 {
+            background: linear-gradient(135deg, #2c4143, #4b5563);
+            top: 40%;
+            left: 30%;
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        @keyframes moveAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(30vw, 20vh) rotate(360deg);
+            }
+        }
+
+
+        /* Glassmorphism for Sidebars */
+        .catalog-sidebar,
+        .inspector-sidebar {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .preview-toolbar {
+            background: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+
+        /* Sidebar - Component Picker */
+        .catalog-sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h5 {
+            margin: 0;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .comp-list {
+            padding: 15px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .catalog-item {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            cursor: move;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .catalog-item:hover {
+            border-color: var(--primary);
+            background: white;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .catalog-item-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+
+        /* Preview Area */
+        .preview-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .preview-toolbar {
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .preview-canvas {
+            flex: 1;
+            padding: 40px;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        #page-iframe {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border: none;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            transition: width 0.4s ease;
+        }
+
+        /* Inspector - Property Editor */
+        .inspector-sidebar {
+            width: var(--inspector-width);
+            background: white;
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .inspector-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .inspector-content {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .prop-group {
+            margin-bottom: 25px;
+        }
+
+        .prop-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .control-row {
+            margin-bottom: 15px;
+        }
+
+        .control-row label {
+            text-transform: none;
+            font-weight: 500;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .form-control-sm {
+            border-radius: 8px;
+        }
+
+        /* Empty State */
+        .empty-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+        }
+
+        /* Device Buttons */
+        .device-btn {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .device-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast-msg {
+            background: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .mobile {
+            width: 375px !important;
+        }
+
+        .tablet {
+            width: 768px !important;
+        }
+
+        .desktop {
+            width: 100% !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-gradient">
+        <div class="mesh-ball ball-1"></div>
+        <div class="mesh-ball ball-2"></div>
+        <div class="mesh-ball ball-3"></div>
+    </div>
+
+
+    <!-- Left: Component Picker -->
+
+    <aside class="catalog-sidebar">
+        <div class="sidebar-header">
+            <h5>Components</h5>
+            <a href="index.html" class="btn btn-sm btn-outline-secondary">Exit</a>
+        </div>
+        <div class="comp-list" id="comp-catalog">
+            <!-- Dynamic Category Groups -->
+        </div>
+    </aside>
+
+    <!-- Center: Preview -->
+    <main class="preview-area">
+        <div class="preview-toolbar">
+            <div class="d-flex gap-2">
+                <button class="device-btn active" onclick="setDevice('desktop', this)">Desktop</button>
+                <button class="device-btn" onclick="setDevice('tablet', this)">Tablet</button>
+                <button class="device-btn" onclick="setDevice('mobile', this)">Mobile</button>
+            </div>
+            <div class="ms-auto d-flex gap-2">
+                <button class="btn btn-sm btn-outline-danger" onclick="clearPage()">Clear Page</button>
+                <button class="btn btn-sm btn-primary" onclick="savePage()">Export Page</button>
+            </div>
+        </div>
+        <div class="preview-canvas">
+            <iframe id="page-iframe"></iframe>
+        </div>
+    </main>
+
+    <!-- Right: Inspector -->
+    <aside class="inspector-sidebar" id="inspector">
+        <div class="inspector-header">
+            <h6 class="mb-0 fw-bold">Properties</h6>
+        </div>
+        <div class="inspector-content" id="inspector-controls">
+            <div class="empty-preview">
+                <p>Select a component to customize</p>
+            </div>
+        </div>
+    </aside>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const components = [
+            { id: 'Banners/home-video-hero', name: 'Home Video Hero', category: 'Banners', icon: 'V' },
+            { id: 'Banners/about-banner', name: 'About Banner', category: 'Banners', icon: 'A' },
+            { id: 'Banners/choose-it-cta', name: 'Choose It CTA', category: 'Banners', icon: 'C' },
+            { id: 'Banners/visit-showroom-cta', name: 'Visit Showroom', category: 'Banners', icon: 'V' },
+            { id: 'Brand/our-story', name: 'Our Story', category: 'Brand', icon: 'S' },
+            { id: 'Brand/brand-reveal', name: 'Brand Reveal', category: 'Brand', icon: 'R' },
+            { id: 'Brand/legacy-timeline', name: 'Legacy Timeline', category: 'Brand', icon: 'T' },
+            { id: 'Brand/company-showcase', name: 'Company Showcase', category: 'Brand', icon: 'C' },
+            { id: 'Sections/smart-feature-scroll', name: 'Smart Features', category: 'Sections', icon: 'S' },
+            { id: 'Sections/category-grid', name: 'Category Grid', category: 'Sections', icon: 'G' },
+            { id: 'Sections/showcase-grid', name: 'Showcase Grid', category: 'Sections', icon: 'S' },
+            { id: 'Sections/testimonial-slider', name: 'Testimonials', category: 'Sections', icon: 'T' },
+            { id: 'Sections/contact-section', name: 'Contact', category: 'Sections', icon: 'C' },
+            { id: 'Elements/product-card', name: 'Product Card', category: 'Elements', icon: 'P' },
+            { id: 'Navigation/main-header', name: 'Main Header', category: 'Navigation', icon: 'H' },
+            { id: 'Navigation/main-footer', name: 'Main Footer', category: 'Navigation', icon: 'F' },
+            { id: 'header', name: 'Navbar', category: 'Navigation', icon: 'N' },
+            { id: 'header-centered', name: 'Centered Nav', category: 'Navigation', icon: 'C' },
+            { id: 'hero', name: 'Hero Banner', category: 'Banners', icon: 'H' },
+            { id: 'features', name: 'Features', category: 'Sections', icon: 'F' },
+            { id: 'testimonials', name: 'Feedback', category: 'Sections', icon: 'T' },
+            { id: 'product', name: 'Product', category: 'Sections', icon: 'P' },
+            { id: 'footer', name: 'Mega Footer', category: 'Footer', icon: 'F' },
+            { id: 'footer-minimal', name: 'Small Footer', category: 'Footer', icon: 'S' },
+            { id: 'Simmr/header', name: 'Simmr Header', category: 'Simmr', icon: 'H' },
+            { id: 'Simmr/hero-banner', name: 'Simmr Hero', category: 'Simmr', icon: 'B' },
+            { id: 'Simmr/product-feature', name: 'Simmr Story', category: 'Simmr', icon: 'S' },
+            { id: 'Simmr/perfect-for-grid', name: 'Simmr Grid', category: 'Simmr', icon: 'G' },
+            { id: 'Simmr/kitchen-partner', name: 'Simmr Table', category: 'Simmr', icon: 'T' },
+            { id: 'Simmr/eat-section', name: 'Simmr Cuisine', category: 'Simmr', icon: 'C' },
+            { id: 'Simmr/smart-cooking', name: 'Simmr Smart', category: 'Simmr', icon: 'S' },
+            { id: 'Simmr/cook-connect', name: 'Simmr Cook', category: 'Simmr', icon: 'V' },
+            { id: 'Simmr/footer', name: 'Simmr Footer', category: 'Simmr', icon: 'F' }
+
+        ];
+
+        let pageSections = JSON.parse(localStorage.getItem('builder_page') || '[]');
+        let selectedIndex = -1;
+
+        function refreshPreview() {
+            localStorage.setItem('builder_page', JSON.stringify(pageSections));
+            const iframe = document.getElementById('page-iframe');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+
+            let html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <link rel="stylesheet" href="assets/js/vendor/css/bootstrap.min.css">
+                    <link rel="stylesheet" href="assets/css/app.css">
+                    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+                    <link href="https://api.fontshare.com/v2/css?f[]=roundo@300,400,500,600,700&display=swap" rel="stylesheet">
+
+                    <style>
+                        body { background: white; margin: 0; padding-bottom: 50px; }
+                        .selectable-section { cursor: pointer; position: relative; transition: all 0.2s; }
+                        .selectable-section:hover { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+                        .selectable-section.active { outline: 3px solid var(--bs-primary); outline-offset: -3px; background: rgba(52, 110, 241, 0.05); }
+                    </style>
+                </head>
+                <body>
+            `;
+
+            if (pageSections.length === 0) {
+                html += `<div style="height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#ccc;">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom:15px;"><path d="M12 5v14M5 12h14"/></svg>
+                            <h3>Click components to start building</h3>
+                         </div>`;
+            } else {
+                pageSections.forEach((section, idx) => {
+                    const o = section.overrides;
+
+                    // Pre-process the HTML to inject overrides if they exist
+                    let sectionHtml = section.html;
+                    const parser = new DOMParser();
+                    const sDoc = parser.parseFromString(sectionHtml, 'text/html');
+
+                    const titleEl = sDoc.querySelector('h1, h2, h3');
+                    if (o.title && titleEl) titleEl.textContent = o.title;
+
+                    const descEl = sDoc.querySelector('p');
+                    if (o.desc && descEl) descEl.textContent = o.desc;
+
+                    const style = `
+                        background: ${o.bgColor || 'transparent'};
+                        color: ${o.fontColor || 'inherit'};
+                        text-align: ${o.alignment || 'inherit'};
+                        font-family: ${o.fontFamily || 'inherit'};
+                    `;
+
+                    html += `<div class="selectable-section ${selectedIndex === idx ? 'active' : ''}" onclick="window.parent.selectSection(${idx})">`;
+                    html += `<div id="section-${idx}" style="${style}">`;
+
+                    // Re-apply specific font sizing to titles if set
+                    if (o.fontSize) {
+                        const title = sDoc.querySelector('h1, h2, h3');
+                        if (title) title.style.fontSize = o.fontSize + 'px';
+                    }
+
+                    html += sDoc.body.innerHTML;
+                    html += `</div></div>`;
+                });
+            }
+
+            html += `
+                <script src="https://code.jquery.com/jquery-3.6.0.min.js"><\/script>
+                <script src="assets/js/vendor/js/bootstrap.bundle.min.js"><\/script>
+                <script src="assets/js/app.js"><\/script>
+                </body></html>
+            `;
+
+            doc.open();
+            doc.write(html);
+            doc.close();
+        }
+
+        function selectSection(idx) {
+            selectedIndex = idx;
+
+            const iframe = document.getElementById('page-iframe');
+            const idoc = iframe.contentDocument || iframe.contentWindow.document;
+
+            // Fast class update in Iframe
+            $(idoc).find('.selectable-section').removeClass('active');
+            $(idoc).find('.selectable-section').eq(idx).addClass('active');
+
+            renderInspector();
+        }
+
+        function renderInspector() {
+            const container = $('#inspector-controls');
+            if (selectedIndex === -1) {
+                container.html('<div class="empty-preview"><p>Select a component to customize</p></div>');
+                return;
+            }
+
+            const section = pageSections[selectedIndex];
+            let html = `
+                <div class="prop-group">
+                    <label>Content</label>
+                    <div class="control-row">
+                        <label>Main Title</label>
+                        <input type="text" class="form-control form-control-sm" value="${section.overrides.title || ''}" oninput="updateProp('title', this.value)">
+                    </div>
+                    <div class="control-row">
+                        <label>Description</label>
+                        <textarea class="form-control form-control-sm" oninput="updateProp('desc', this.value)">${section.overrides.desc || ''}</textarea>
+                    </div>
+                </div>
+                <div class="prop-group">
+                    <label>Styling</label>
+                    <div class="control-row">
+                        <label>Background Color</label>
+                        <input type="color" class="form-control form-control-sm h-auto" value="${section.overrides.bgColor || '#ffffff'}" oninput="updateProp('bgColor', this.value)">
+                    </div>
+                    <div class="control-row">
+                        <label>Text Color</label>
+                        <input type="color" class="form-control form-control-sm h-auto" value="${section.overrides.fontColor || '#2c4143'}" oninput="updateProp('fontColor', this.value)">
+                    </div>
+                    <div class="control-row">
+                        <label>Font Family</label>
+                        <select class="form-select form-select-sm" onchange="updateProp('fontFamily', this.value)">
+                            <option value="'Outfit', sans-serif" ${section.overrides.fontFamily === "'Outfit', sans-serif" ? 'selected' : ''}>Outfit (Default)</option>
+                            <option value="'Playfair Display', serif" ${section.overrides.fontFamily === "'Playfair Display', serif" ? 'selected' : ''}>Playfair Display</option>
+                            <option value="'Inter', sans-serif" ${section.overrides.fontFamily === "'Inter', sans-serif" ? 'selected' : ''}>Inter</option>
+                        </select>
+                    </div>
+                    <div class="control-row">
+                        <label>Font Size (Titles)</label>
+                        <input type="range" min="12" max="100" class="form-range" value="${section.overrides.fontSize || 40}" oninput="updateProp('fontSize', this.value)">
+                    </div>
+                    <div class="control-row">
+                        <label>Alignment</label>
+                        <select class="form-select form-select-sm" onchange="updateProp('alignment', this.value)">
+                            <option value="left" ${section.overrides.alignment === 'left' ? 'selected' : ''}>Left</option>
+                            <option value="center" ${section.overrides.alignment === 'center' ? 'selected' : ''}>Center</option>
+                            <option value="right" ${section.overrides.alignment === 'right' ? 'selected' : ''}>Right</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4 d-grid">
+                    <button class="btn btn-sm btn-outline-danger" onclick="removeSection(${selectedIndex})">Remove Section</button>
+                    <button class="btn btn-sm btn-light mt-2" onclick="moveSection(${selectedIndex}, -1)">Move Up</button>
+                    <button class="btn btn-sm btn-light mt-1" onclick="moveSection(${selectedIndex}, 1)">Move Down</button>
+                </div>
+            `;
+            container.html(html);
+        }
+
+        let saveTimeout;
+        function updateProp(prop, val) {
+            if (selectedIndex === -1) return;
+
+            // Update data model
+            pageSections[selectedIndex].overrides[prop] = val;
+
+            // Instant UI update in Iframe (No reloading)
+            const iframe = document.getElementById('page-iframe');
+            const idoc = iframe.contentDocument || iframe.contentWindow.document;
+            const sectionEl = idoc.getElementById('section-' + selectedIndex);
+
+            if (sectionEl) {
+                switch (prop) {
+                    case 'title':
+                        $(sectionEl).find('h1, h2, h3').first().text(val);
+                        break;
+                    case 'desc':
+                        $(sectionEl).find('p').first().text(val);
+                        break;
+                    case 'bgColor':
+                        sectionEl.style.background = val;
+                        break;
+                    case 'fontColor':
+                        sectionEl.style.color = val;
+                        break;
+                    case 'fontSize':
+                        $(sectionEl).find('h1, h2, h3').first().css('font-size', val + 'px');
+                        break;
+                    case 'fontFamily':
+                        $(sectionEl).find('h1, h2, h3, p').css('font-family', val);
+                        break;
+                    case 'alignment':
+                        sectionEl.style.textAlign = val;
+                        break;
+                }
+            }
+
+            // Debounced save to localStorage
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                localStorage.setItem('builder_page', JSON.stringify(pageSections));
+            }, 500);
+        }
+
+        function addSection(compId) {
+            $.get('components/' + compId + '.html').then(html => {
+                pageSections.push({
+                    id: compId,
+                    html: html,
+                    overrides: {}
+                });
+                selectedIndex = pageSections.length - 1;
+                refreshPreview();
+                renderInspector();
+                showToast("Component added!");
+            });
+        }
+
+        function removeSection(idx) {
+            pageSections.splice(idx, 1);
+            selectedIndex = -1;
+            refreshPreview();
+            renderInspector();
+        }
+
+        function moveSection(idx, dir) {
+            const newIdx = idx + dir;
+            if (newIdx < 0 || newIdx >= pageSections.length) return;
+            const item = pageSections.splice(idx, 1)[0];
+            pageSections.splice(newIdx, 0, item);
+            selectedIndex = newIdx;
+            refreshPreview();
+            renderInspector();
+        }
+
+        function setDevice(size, btn) {
+            $('.device-btn').removeClass('active');
+            $(btn).addClass('active');
+            $('#page-iframe').removeClass('mobile tablet desktop').addClass(size);
+        }
+
+        function savePage() {
+            const iframe = document.getElementById('page-iframe');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            const fullHtml = doc.documentElement.outerHTML;
+            const dataStr = "data:text/html;charset=utf-8," + encodeURIComponent(fullHtml);
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", `custom-page.html`);
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+            showToast("Page Exported! 📄");
+        }
+
+        function clearPage() {
+            if (confirm("Clear entire page?")) {
+                pageSections = [];
+                localStorage.removeItem('builder_page');
+                selectedIndex = -1;
+                refreshPreview();
+                renderInspector();
+            }
+        }
+
+        function showToast(msg) {
+            const t = $(`<div class="toast-msg">${msg}</div>`);
+            $('#toastContainer').append(t);
+            setTimeout(() => t.fadeOut(() => t.remove()), 3000);
+        }
+
+        $(document).ready(function () {
+            const catalog = $('#comp-catalog');
+            const groups = {};
+            components.forEach(c => {
+                if (!groups[c.category]) groups[c.category] = [];
+                groups[c.category].push(c);
+            });
+
+            for (let cat in groups) {
+                catalog.append(`<h6 class="mt-4 mb-3 text-muted" style="font-size:11px; text-transform:uppercase; letter-spacing:1px;">${cat}</h6>`);
+                groups[cat].forEach(c => {
+                    catalog.append(`
+                        <div class="catalog-item" onclick="addSection('${c.id}')">
+                            <div class="catalog-item-icon">${c.icon}</div>
+                            <div>
+                                <div class="fw-bold" style="font-size:14px;">${c.name}</div>
+                            </div>
+                        </div>
+                    `);
+                });
+            }
+            refreshPreview();
+        });
+    </script>
+</body>
+
+
+</html>

@@ -1,0 +1,49 @@
+@use "variables" as *;
+@use "base";
+@use "fanzart-base";
+
+// Legacy Components
+@use "components/header";
+@use "components/header-centered";
+@use "components/hero";
+@use "components/button";
+@use "components/features";
+@use "components/testimonials";
+@use "components/footer";
+@use "components/footer-minimal";
+@use "components/product";
+@use "components/nature";
+
+// New Brand Components
+@use "components/Brand/brand-reveal";
+@use "components/Brand/legacy-timeline";
+@use "components/Brand/company-showcase";
+
+// New Sections
+@use "components/Sections/smart-feature-scroll";
+@use "components/Sections/category-grid";
+@use "components/Sections/showcase-grid";
+@use "components/Sections/testimonial-slider";
+@use "components/Sections/contact-section";
+
+// New Banners
+@use "components/Banners/visit-showroom-cta";
+
+// New Elements
+@use "components/Elements/product-card";
+
+// New Navigation
+@use "components/Navigation/main-header";
+@use "components/Navigation/main-footer";
+
+// Simmr UI Components
+@use "components/Simmr/utils" as simmr-utils;
+@use "components/Simmr/header" as simmr-header;
+@use "components/Simmr/hero-banner" as simmr-hero;
+@use "components/Simmr/product-feature" as simmr-product;
+@use "components/Simmr/perfect-for-grid" as simmr-perfect;
+@use "components/Simmr/kitchen-partner" as simmr-partner;
+@use "components/Simmr/eat-section" as simmr-eat;
+@use "components/Simmr/smart-cooking" as simmr-smart;
+@use "components/Simmr/cook-connect" as simmr-cook;
+@use "components/Simmr/footer" as simmr-footer;

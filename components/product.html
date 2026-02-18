@@ -1,0 +1,87 @@
+<!-- Product Details Component -->
+<section class="product_card_section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-6">
+                <div class="product_card_left_wrap">
+                    <div class="swiper productimgSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="../assets/img/product/prod-ban.png" alt="Product" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="product_card_right">
+                    <div class="product_card_right_title">
+                        <h3>NeoGreens - Pouch 300g</h3>
+                        <p>Neogreens is thoughtfully crafted with greens, nutrients, and probiotics.</p>
+                        <h3 class="product_price">₹799</h3>
+                    </div>
+                    <form class="product_card_form_wrap">
+                        <div class="quantity_wrap mb-4">
+                            <span>Quantity</span>
+                            <div class="quantity_count_wrap">
+                                <button type="button" class="count_minus">-</button>
+                                <span class="counter">1</span>
+                                <button type="button" class="count_plus">+</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btnwhite animatebtn w-100">
+                            <span>ADD TO CART</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Swiper Initialization
+            function initSwiper() {
+                if (typeof Swiper !== 'undefined') {
+                    new Swiper('.productimgSwiper', {
+                        slidesPerView: 1,
+                        loop: true,
+                        autoplay: { delay: 3000 }
+                    });
+                }
+            }
+
+            if (typeof Swiper === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js";
+                script.onload = initSwiper;
+                document.head.appendChild(script);
+            } else {
+                initSwiper();
+            }
+
+            // Quantity Counter Logic
+            const form = document.querySelector('.product_card_form_wrap');
+            if (form) {
+                const minus = form.querySelector('.count_minus');
+                const plus = form.querySelector('.count_plus');
+                const counter = form.querySelector('.counter');
+
+                if (minus && plus && counter) {
+                    minus.addEventListener('click', () => {
+                        let val = parseInt(counter.innerText);
+                        if (val > 1) counter.innerText = val - 1;
+                    });
+                    plus.addEventListener('click', () => {
+                        let val = parseInt(counter.innerText);
+                        counter.innerText = val + 1;
+                    });
+                }
+            }
+        })();
+    </script>
+
+</section>

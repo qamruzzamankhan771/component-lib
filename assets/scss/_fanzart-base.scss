@@ -1,0 +1,101 @@
+// Fanzart Base Styles
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Marcellus&display=swap');
+
+// Title styles
+.title72, .title42, .title56, .title32 {
+  font-family: "Marcellus", serif;
+}
+
+.title72 {
+  font-size: 72px;
+  line-height: 90%;
+  letter-spacing: -1.44px;
+  @media screen and (max-width:767px) { font-size: 40px; }
+}
+
+.title56 {
+  font-size: 56px;
+  line-height: 90%;
+  letter-spacing: -1.12px;
+  @media screen and (max-width:767px) { font-size: 42px; }
+}
+
+.title42 {
+  font-size: 42px;
+  line-height: 120%;
+  letter-spacing: -0.84px;
+  @media screen and (max-width:767px) { font-size: 32px; }
+}
+
+.title32 {
+  font-size: 32px;
+  line-height: 120%;
+  letter-spacing: -0.64px;
+  @media screen and (max-width:767px) { font-size: 24px; }
+}
+
+.font_20 {
+  font-size: 20px;
+  line-height: 150%;
+  @media screen and (max-width:767px) { font-size: 18px; }
+}
+
+.font_18 {
+  font-size: 18px;
+  line-height: 150%;
+  @media screen and (max-width:767px) { font-size: 16px; }
+}
+
+.txtDark { color: #121212; }
+.txtDarkLight { color: #696969; }
+.txtGray { color: #BFBFBF; }
+.txtWhite { color: #ffffff; }
+.txtWhite-2 { color: #EFEFEF; }
+
+// Buttons
+.btns {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+    padding: 16px 32px;
+    border-radius: 40px;
+    overflow: hidden;
+    transition: 0.3s;
+    font-weight: 500;
+    
+    .btnText {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        height: 24px;
+        overflow: hidden;
+        
+        span {
+            display: block;
+            transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            &:last-child {
+                transform: translateY(100%);
+            }
+        }
+    }
+    
+    &:hover {
+        .btnText span {
+            &:first-child { transform: translateY(-100%); }
+            &:last-child { transform: translateY(-100%); }
+        }
+    }
+}
+
+.btnWhite {
+    background: #fff;
+    color: #121212;
+}
+
+.btnDark {
+    background: #121212;
+    color: #fff;
+}

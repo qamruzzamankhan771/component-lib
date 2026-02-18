@@ -1,0 +1,194 @@
+.header_wrapper {
+  border-bottom: 1px solid rgba(239, 236, 214, 0.3);
+  background: #2c4143;
+  padding-block: 12px;
+  position: fixed;
+  width: 100%;
+  z-index: 2000;
+  top: 0;
+  .navbar {
+    padding: 0;
+    position: relative;
+    width: 100%;
+    .nav_wrap {
+      width: 100%;
+      @media screen and (max-width: 991px) {
+        margin: 0;
+        padding: 0;
+      }
+    }
+    .navbar-brand {
+      @media screen and (max-width: 991px) {
+        margin-left: 40px;
+      }
+      @media screen and (max-width: 767px) {
+        margin-left: 12px;
+      }
+    }
+
+    .navbar-toggler {
+      border: none;
+      position: relative;
+      height: 24px;
+      width: 24px;
+      margin-right: 12px;
+      &:focus {
+        box-shadow: none;
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("../../../assets/img/header/menu.svg") no-repeat;
+        background-size: cover;
+        transition: all 0.2s linear;
+      }
+      &[aria-expanded="true"] {
+        &::after {
+          background: url("../../../assets/img/header/close.svg") no-repeat;
+          background-size: cover;
+        }
+      }
+    }
+
+    .cart_count {
+      color: #2c4143;
+      display: none;
+      @media screen and (max-width: 991px) {
+        position: absolute;
+        top: -6px;
+        right: 100px;
+        width: fit-content;
+        display: block;
+        @media screen and (max-width: 767px) {
+          right: 56px;
+        }
+      }
+      .nav-link {
+        padding: 15px 24px;
+
+        border-radius: 32px;
+        border: 1px solid #2c4143;
+        background: #efecd6;
+        color: #2c4143;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        @media screen and (max-width: 991px) {
+          padding: 12px 28px;
+          border: none;
+        }
+      }
+    }
+
+    .nav_content {
+      justify-content: flex-end;
+      align-items: center;
+      @media screen and (min-width: 991px) {
+        display: flex;
+        width: 100%;
+      }
+      @media screen and (max-width: 991px) {
+        position: absolute;
+        transform: translateX(100%);
+        height: calc(100vh - 48px);
+        background: #fdfcf9;
+        width: 100%;
+        top: 48px;
+        transition: all 0.2s linear;
+        padding: 34px 12px 12px 12px;
+      }
+      &.show {
+        @media screen and (max-width: 991px) {
+          transform: translateX(0%);
+        }
+      }
+
+      .navbar-nav {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        @media screen and (max-width: 991px) {
+          justify-content: flex-start;
+        }
+        .nav-item {
+          @media screen and (max-width: 991px) {
+            width: 100%;
+          }
+          .nav-link {
+            color: #fff;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 24px; /* 133.333% */
+            padding: 0px;
+            border-bottom: 1px solid transparent;
+            @media screen and (max-width: 991px) {
+              color: #2c4143;
+              width: 100%;
+            }
+            &.borderbtn {
+              display: flex;
+              justify-content: center;
+              span {
+                color: #efecd6;
+                @media screen and (max-width: 991px) {
+                  color: #2c4143;
+                }
+              }
+            }
+            &:hover {
+              border-bottom: 1px solid #fff;
+              @media screen and (max-width: 991px) {
+                border: none;
+              }
+              &.borderbtn {
+                span {
+                  color: #2c4143;
+                }
+              }
+            }
+          }
+          &:last-child {
+            .nav-link {
+              &:last-child {
+                border: 1px solid #efecd6;
+                @media screen and (max-width: 991px) {
+                  border-radius: 32px;
+                  border: 1px solid #2c4143;
+                  background: #efecd6;
+                }
+              }
+              @media screen and (max-width: 991px) {
+                border: none;
+              }
+            }
+          }
+        }
+        .cart_count {
+          display: block;
+          .nav-link {
+            padding: 15px 24px;
+            border-radius: 32px;
+            border: 1px solid #2c4143;
+            background: #efecd6;
+            color: #2c4143;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            @media screen and (max-width: 991px) {
+              padding: 12px 28px;
+              border: none;
+            }
+          }
+          @media screen and (max-width: 991px) {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<section class="fan__company__wrapper" id="companyShowcase">
+    <!-- Background Masonry -->
+    <div class="img_wrap d-none d-xl-block">
+        <div class="img" style="display: block;">
+            <img src="assets/img/about/company/1.png" alt="" />
+            <div class="bgOverlay"></div>
+        </div>
+        <div class="img">
+            <img src="assets/img/about/company/2.png" alt="" />
+            <div class="bgOverlay"></div>
+        </div>
+    </div>
+
+    <div class="floating_contents">
+        <div class="inner_wrap">
+            <div class="glass-bg"></div>
+            <div class="contents">
+                <h2 class="title42 txtDark" data-aos="fade-up" data-aos-duration="1000">India’s Premier Luxury Fan Brand
+                </h2>
+                <p class="font_18 txtDarkLight" data-aos="fade-up" data-aos-duration="1500">We set new standards by
+                    building fans that belong in spaces where detail matters.</p>
+
+                <ul class="listing d-none d-xl-block">
+                    <li data-aos="fade-up" data-aos-duration="1700">India’s First Luxury Fan Brand</li>
+                    <li data-aos="fade-up" data-aos-duration="1900">Functional & Beautiful Designs</li>
+                    <li data-aos="fade-up" data-aos-duration="2100">Silent by Default</li>
+                    <li data-aos="fade-up" data-aos-duration="2300">Customization & Personalization</li>
+                </ul>
+
+                <div class="mobile_wrap d-xl-none d-block mt-4">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="mobile-card">
+                                <img src="https://antigravity-ai.github.io/fanzart-assets/m-1.png" alt=""
+                                    class="img-fluid rounded" />
+                                <p class="mt-2 small fw-bold">Luxury First</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mobile-card">
+                                <img src="https://antigravity-ai.github.io/fanzart-assets/m-2.png" alt=""
+                                    class="img-fluid rounded" />
+                                <p class="mt-2 small fw-bold">Silent Tech</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            function initAOS() {
+                if (typeof AOS !== 'undefined') {
+                    AOS.init({
+                        duration: 1000,
+                        once: true
+                    });
+                }
+            }
+
+            if (typeof AOS === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://unpkg.com/aos@next/dist/aos.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://unpkg.com/aos@next/dist/aos.js";
+                script.onload = initAOS;
+                document.head.appendChild(script);
+            } else {
+                initAOS();
+            }
+        })();
+    </script>
+</section>

@@ -1,0 +1,68 @@
+.ban_cards_section {
+  padding-block: 14px;
+  background: #efecd6;
+}
+.ban_cards_section ul {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media screen and (max-width: 767px) {
+  .ban_cards_section ul {
+    align-items: flex-start;
+    gap: 24px 16px;
+  }
+}
+.ban_cards_section ul li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 64px;
+  position: relative;
+}
+.ban_cards_section ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2c4143;
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media screen and (max-width: 767px) {
+  .ban_cards_section ul li::before {
+    display: none;
+  }
+}
+@media screen and (max-width: 767px) {
+  .ban_cards_section ul li {
+    padding: 0;
+    flex-direction: column;
+    width: calc(50% - 16px);
+    align-items: flex-start;
+  }
+}
+.ban_cards_section ul li h5 {
+  color: #2C4143;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 150%; /* 27px */
+}
+.ban_cards_section ul li:first-child {
+  padding-left: 0px;
+}
+.ban_cards_section ul li:first-child::before {
+  display: none;
+}
+.ban_cards_section ul li:last-child {
+  padding-right: 0px;
+}

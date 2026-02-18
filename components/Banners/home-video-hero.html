@@ -1,0 +1,53 @@
+<section class="banner__video__wrapper" id="homeVideoHero">
+  <div class="video_wrap">
+    <video loop autoplay playsinline muted src="assets/img/videos/video.mp4" type="video/mp4"></video>
+  </div>
+
+  <div class="title_wrap">
+    <h1 class="title72 txtWhite" id="animated-heading">
+      Crafted for Eyes.
+    </h1>
+    <h2 class="title72 txtWhite" id="animated-heading-2">
+      Engineered for Air.
+    </h2>
+    <p class="font_20 txtWhite" id="animated-subtext">
+      Where design meets comfort, and every fan is a signature piece.
+    </p>
+  </div>
+
+  <script>
+    function animateText(elementId, delay = 50, initialDelay = 0, removeCursor = false) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.textContent.trim();
+      el.textContent = "";
+      text.split("").forEach((char, index) => {
+        const span = document.createElement("span");
+        span.classList.add("letter");
+        span.textContent = char === " " && text[index - 1] !== " " ? "\u00A0" : char;
+        el.appendChild(span);
+      });
+
+      const spans = el.querySelectorAll("span.letter");
+      let i = 0;
+
+      function reveal() {
+        if (i < spans.length) {
+          spans[i].classList.add("visible");
+          i++;
+          setTimeout(reveal, delay);
+        } else if (removeCursor) {
+          el.style.borderRight = "none";
+        }
+      }
+
+      setTimeout(reveal, initialDelay);
+    }
+
+    window.addEventListener('load', () => {
+      animateText("animated-heading", 10, 50);
+      animateText("animated-heading-2", 10, 100);
+      animateText("animated-subtext", 10, 50);
+    });
+  </script>
+</section>

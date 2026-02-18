@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Viewer - NeoGreens</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/component-icon.svg">
+    <link rel="stylesheet" href="assets/js/vendor/css/bootstrap.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=roundo@300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #346EF1;
+            --secondary: #2c4143;
+            --accent: #efecd6;
+            --white: #ffffff;
+            --bg-light: #f4f7f9;
+            --text-main: #2c4143;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --code-bg: #1e293b;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: transparent;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* MODERN BACKGROUND ANIMATIONS */
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: #fff;
+            filter: blur(100px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .mesh-ball {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            animation: moveAround 25s infinite linear alternate;
+        }
+
+        .ball-1 {
+            background: linear-gradient(135deg, #346ef1, #6366f1);
+            top: -10%;
+            left: -10%;
+            opacity: 0.5;
+        }
+
+        .ball-2 {
+            background: linear-gradient(135deg, #efecd6, #fde68a);
+            bottom: -10%;
+            right: -10%;
+            opacity: 0.6;
+            animation-delay: -5s;
+        }
+
+        .ball-3 {
+            background: linear-gradient(135deg, #2c4143, #4b5563);
+            top: 40%;
+            left: 30%;
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        @keyframes moveAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(30vw, 20vh) rotate(360deg);
+            }
+        }
+
+
+        /* Glassmorphism */
+        .toolbar {
+            background: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+
+        /* Minimalist Toolbar */
+        .toolbar {
+            background: var(--white);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .toolbar-left {
+            position: absolute;
+            left: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toolbar-center {
+            text-align: center;
+        }
+
+        .toolbar-right {
+            position: absolute;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            background: var(--bg-light);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 110, 241, 0.3);
+        }
+
+        .icon-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        #comp-name {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--secondary);
+            margin: 0;
+        }
+
+        /* Floating Controls */
+        .floating-controls {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+        }
+
+        .control-group {
+            background: white;
+            border-radius: 50px;
+            padding: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .control-group.collapsed {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+        }
+
+        .control-group.collapsed .device-btn:not(.toggle-btn) {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            padding: 0;
+            margin: 0;
+            pointer-events: none;
+        }
+
+        .device-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .device-btn:hover {
+            background: #f3f4f6;
+            color: #346EF1;
+            transform: scale(1.05);
+        }
+
+        .device-btn.active {
+            background: #346EF1;
+            color: white;
+        }
+
+        .device-btn.active:hover {
+            background: #2557d6;
+        }
+
+        .toggle-btn {
+            background: #346EF1;
+            color: white;
+        }
+
+        .toggle-btn:hover {
+            background: #2557d6;
+            transform: scale(1.05);
+        }
+
+        .toggle-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .control-group:not(.collapsed) .toggle-btn svg {
+            transform: rotate(45deg);
+        }
+
+
+        /* Floating Tabs Panel */
+        .tabs-panel {
+            position: fixed;
+            top: 80px;
+            right: 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 998;
+            max-width: 400px;
+            max-height: calc(100vh - 120px);
+            overflow: hidden;
+            transition: var(--transition);
+            transform: translateX(calc(100% + 24px));
+        }
+
+        .tabs-panel.open {
+            transform: translateX(0);
+        }
+
+        .tabs-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tabs-content {
+            padding: 16px;
+            overflow-y: auto;
+            max-height: calc(100vh - 220px);
+        }
+
+        /* Preview Container */
+        .preview-container {
+            height: calc(100vh - 80px);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            overflow: auto;
+        }
+
+        #preview-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+            transition: var(--transition);
+        }
+
+        #preview-iframe.mobile {
+            width: 375px;
+            height: 667px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        #preview-iframe.tablet {
+            width: 768px;
+            height: 1024px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        #preview-iframe.desktop {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Code Blocks */
+        .view-panel {
+            display: none;
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: #2557d6;
+        }
+
+        /* Details Cards */
+        .detail-card {
+            background: var(--bg-light);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .detail-card h6 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--secondary);
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-bubble {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .figma-link-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .save-figma-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        /* Toast */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+
+        .toast-msg {
+            background: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-gradient">
+        <div class="mesh-ball ball-1"></div>
+        <div class="mesh-ball ball-2"></div>
+        <div class="mesh-ball ball-3"></div>
+    </div>
+
+    <!-- Minimalist Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <button class="icon-btn" onclick="window.location.href='index.html'" title="Back to Dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <div class="toolbar-center">
+            <h2 id="comp-name">Component</h2>
+        </div>
+
+        <div class="toolbar-right">
+            <button class="icon-btn" onclick="toggleTabsPanel()" title="View Details & Code" id="tabs-toggle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="19" cy="12" r="1"></circle>
+                    <circle cx="5" cy="12" r="1"></circle>
+                </svg>
+            </button>
+            <button class="icon-btn" onclick="openInNewTab()" title="Open in New Tab">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Preview Container -->
+    <div class="preview-container">
+        <iframe id="preview-iframe" class="desktop"></iframe>
+    </div>
+
+    <!-- Floating Device Controls -->
+    <div class="floating-controls">
+        <div class="control-group collapsed" id="device-controls">
+            <button class="device-btn toggle-btn" onclick="toggleDeviceControls()" title="Toggle device controls">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+            <button class="device-btn active" onclick="setSize('desktop', this)" title="Desktop">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+            </button>
+            <button class="device-btn" onclick="setSize('tablet', this)" title="Tablet">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                    <line x1="12" y1="18" x2="12" y2="18"></line>
+                </svg>
+            </button>
+            <button class="device-btn" onclick="setSize('mobile', this)" title="Mobile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                    <line x1="12" y1="18" x2="12" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Tabs Panel -->
+    <div class="tabs-panel" id="tabs-panel">
+        <div class="tabs-header">
+            <button class="tab-btn active" onclick="showTab('details', this)">Details</button>
+            <button class="tab-btn" onclick="showTab('wordpress', this)">WordPress</button>
+            <button class="tab-btn" onclick="showTab('scss-code', this)">SCSS</button>
+            <button class="tab-btn" onclick="showTab('html-code', this)">HTML</button>
+            <button class="tab-btn" onclick="showTab('css-code', this)">CSS</button>
+        </div>
+
+        <div class="tabs-content">
+            <!-- Details Tab -->
+            <div class="view-panel active" id="details-tab">
+                <div id="details-content"></div>
+
+                <!-- Figma Link Section -->
+                <div class="detail-card">
+                    <h6>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
+                        </svg>
+                        Figma Design Link
+                    </h6>
+                    <input type="url" class="figma-link-input" id="figma-link" placeholder="https://figma.com/file/...">
+                    <button class="save-figma-btn" onclick="saveFigmaLink()">Save Figma Link</button>
+                </div>
+            </div>
+
+            <!-- WordPress Tab -->
+            <div class="view-panel" id="wordpress-tab">
+                <button class="copy-btn" onclick="copyCode('wp-code-block')">Copy WordPress Code</button>
+                <div class="code-block" id="wp-code-block"></div>
+                <button class="copy-btn" style="margin-top: 16px;" onclick="exportACF()">Export ACF JSON</button>
+            </div>
+
+            <!-- SCSS Tab -->
+            <div class="view-panel" id="scss-code-tab">
+                <button class="copy-btn" onclick="copyCode('scss-code-block')">Copy SCSS</button>
+                <div class="code-block" id="scss-code-block"></div>
+            </div>
+
+            <!-- HTML Tab -->
+            <div class="view-panel" id="html-code-tab">
+                <button class="copy-btn" onclick="copyCode('html-code-block')">Copy HTML</button>
+                <div class="code-block" id="html-code-block"></div>
+            </div>
+
+            <!-- CSS Tab -->
+            <div class="view-panel" id="css-code-tab">
+                <button class="copy-btn" onclick="copyCode('css-code-block')">Copy CSS</button>
+                <div class="code-block" id="css-code-block"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/vendor/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const comp = urlParams.get('comp');
+
+        // Component metadata
+        const componentData = {
+            'header': {
+                fonts: [{ family: 'Outfit', size: '16px', weight: '400-700' }],
+                colors: [{ name: 'Primary', hex: '#2c4143' }, { name: 'White', hex: '#ffffff' }],
+                images: [{ name: 'Logo', dim: 'SVG', sugg: 'Vector format recommended' }],
+                notes: ['Sticky header on scroll', 'Mobile responsive menu']
+            },
+            'Simmr/header': {
+                fonts: [{ family: 'Roundo', size: '14px', weight: '500' }, { family: 'DM Sans', size: '14px', weight: '400' }],
+                colors: [{ name: 'Brand Beige', hex: '#f9f1e7' }, { name: 'Dark', hex: '#151515' }],
+                images: [{ name: 'Logo', dim: '120x20', sugg: 'SVG' }],
+                notes: ['Country selector dropdown', 'Mega-menu style list on mobile']
+            },
+            'Simmr/hero-banner': {
+                fonts: [{ family: 'Roundo', size: '56px', weight: '400' }],
+                colors: [{ name: 'White', hex: '#ffffff' }],
+                images: [{ name: 'Banner', dim: '1920x1080', sugg: 'JPG/PNG' }],
+                notes: ['Responsive image switching', 'Absolute positioned content']
+            },
+            'Simmr/kitchen-partner': {
+                fonts: [{ family: 'Roundo', size: '32px', weight: '400' }],
+                colors: [{ name: 'Beige', hex: '#e0bb86' }, { name: 'Dark', hex: '#151515' }],
+                images: [{ name: 'Iconography', dim: 'SVG', sugg: 'Vector icons' }],
+                notes: ['Technical comparison table', 'Horizontal scroll on mobile']
+            }
+
+        };
+
+        $(document).ready(function () {
+            if (!comp) {
+                alert('No component specified');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            $('#comp-name').text(comp.split('/').pop().replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()));
+
+            const parts = comp.split('/');
+            const fileName = parts.pop();
+            const categoryBase = parts.length > 0 ? parts.join('/') + '/' : '';
+            
+            const scssPath = `assets/scss/components/${categoryBase}_${fileName}.scss`;
+            const cssPath = `assets/css/components/${categoryBase}${fileName}.css`;
+            const htmlPath = `components/${categoryBase}${fileName}.html`;
+
+            Promise.all([
+                $.get(htmlPath),
+                $.get(cssPath).catch(() => '/* CSS not found */'),
+                $.get(scssPath).catch(() => '/* SCSS source not found */')
+            ]).then(([htmlHtml, compCss, compScss]) => {
+                $('#html-code-block').text(htmlHtml);
+                $('#css-code-block').text(compCss);
+                $('#scss-code-block').text(compScss);
+
+                setupIframe(htmlHtml);
+                renderWordPress(htmlHtml);
+                renderDetails();
+                loadFigmaLink();
+            }).catch(err => {
+                console.error('Error loading component:', err);
+                alert('Failed to load component. Please check if the file exists at: ' + htmlPath);
+            });
+        });
+
+        function setupIframe(content) {
+            const iframe = document.getElementById('preview-iframe');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+
+            const componentCssPath = comp.includes('/')
+                ? `assets/css/components/${comp}.css`
+                : `assets/css/components/${comp}.css`;
+
+            const iframeContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <link rel="stylesheet" href="assets/js/vendor/css/bootstrap.min.css">
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+                    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+                    <link rel="stylesheet" href="assets/css/app.css">
+                    <link rel="stylesheet" href="${componentCssPath}">
+                    <style>
+                        body { padding-top: 0 !important; background: #fff; margin: 0; }
+                        ::-webkit-scrollbar { width: 8px; }
+                        ::-webkit-scrollbar-track { background: #f1f1f1; }
+                        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+                    </style>
+                </head>
+                <body>
+                    ${content}
+                    <script src="https://code.jquery.com/jquery-3.6.0.min.js"><\/script>
+                    <script src="assets/js/vendor/js/bootstrap.bundle.min.js"><\/script>
+                    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"><\/script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"><\/script>
+                    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"><\/script>
+                    <script src="assets/js/app.js"><\/script>
+                    <script>
+                        if (typeof AOS !== 'undefined') {
+                            AOS.init({ once: true });
+                        }
+                        if (typeof Swiper !== 'undefined') {
+                            new Swiper('.mySwiperTestimonials', {
+                                slidesPerView: 1.2,
+                                spaceBetween: 24,
+                                breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+                            });
+                            new Swiper('.productimgSwiper', { slidesPerView: 1 });
+                            new Swiper('.swiperTestimonials', {
+                                spaceBetween: 30,
+                                sliderPerView: 3,
+                                pagination: { el: '.swiper-pagination', clickable: true },
+                                navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }
+                            });
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            doc.open();
+            doc.write(iframeContent);
+            doc.close();
+        }
+
+        function renderWordPress(html) {
+            let wpCode = `<?php\n/**\n * Component: ${comp}\n */\n?>\n`;
+            let acfFields = [];
+            let counter = 1;
+
+            let parser = new DOMParser();
+            let doc = parser.parseFromString(html, 'text/html');
+
+            function processNode(node) {
+                if (node.nodeType === 3 && node.textContent.trim().length > 5) {
+                    const fieldName = comp.replace('-', '_') + '_text_' + counter++;
+                    const original = node.textContent;
+                    node.textContent = `<?php the_field('${fieldName}'); ?>`;
+                    acfFields.push({ name: fieldName, label: fieldName.replace(/_/g, ' '), type: 'text', default: original.trim() });
+                } else if (node.nodeType === 1) {
+                    if (node.tagName === 'IMG' && node.src) {
+                        const fieldName = comp.replace('-', '_') + '_img_' + counter++;
+                        node.setAttribute('src', `<?php echo get_field('${fieldName}')['url']; ?>`);
+                        node.setAttribute('alt', `<?php echo get_field('${fieldName}')['alt']; ?>`);
+                        acfFields.push({ name: fieldName, label: fieldName.replace(/_/g, ' '), type: 'image' });
+                    }
+                    node.childNodes.forEach(processNode);
+                }
+            }
+
+            processNode(doc.body);
+            wpCode += doc.body.innerHTML;
+            $('#wp-code-block').text(wpCode);
+            window._currentACF = acfFields;
+        }
+
+        function exportACF() {
+            if (!window._currentACF) return;
+            const group = {
+                key: 'group_' + comp.replace('-', '_'),
+                title: 'Component: ' + comp,
+                fields: window._currentACF.map(f => ({
+                    key: 'field_' + f.name,
+                    label: f.label,
+                    name: f.name,
+                    type: f.type,
+                    instructions: '',
+                    required: 0,
+                    default_value: f.default || ''
+                })),
+                location: [[{ param: 'post_type', operator: '==', value: 'post' }]]
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(group, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", `acf-${comp}.json`);
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+            showToast("ACF Exported! 📥");
+        }
+
+        function renderDetails() {
+            const data = componentData[comp] || componentData['header'];
+            const container = $('#details-content');
+            container.empty();
+
+            let typographyHtml = `<div class="detail-card"><h6><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> Typography</h6>`;
+            data.fonts.forEach(f => {
+                typographyHtml += `<div class="detail-item"><span class="detail-label">${f.family}</span><span class="detail-value">${f.size} / ${f.weight}</span></div>`;
+            });
+            typographyHtml += `</div>`;
+
+            let colorsHtml = `<div class="detail-card"><h6><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg> Colors</h6>`;
+            data.colors.forEach(c => {
+                colorsHtml += `<div class="detail-item"><span class="detail-label">${c.name}</span><span class="detail-value"><span class="color-bubble" style="background:${c.hex}"></span>${c.hex}</span></div>`;
+            });
+            colorsHtml += `</div>`;
+
+            let assetsHtml = `<div class="detail-card"><h6><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Assets</h6>`;
+            data.images.forEach(i => {
+                assetsHtml += `<div class="detail-item"><span class="detail-label">${i.name}</span><span class="detail-value">${i.dim}</span></div>`;
+                assetsHtml += `<div class="detail-item"><span class="detail-label">Suggested</span><span class="detail-value text-primary">${i.sugg}</span></div>`;
+            });
+            assetsHtml += `</div>`;
+
+            let guidelinesHtml = `<div class="detail-card"><h6><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Guidelines</h6>`;
+            data.notes.forEach(n => {
+                guidelinesHtml += `<div class="detail-item"><span class="detail-label">${n}</span></div>`;
+            });
+            guidelinesHtml += `</div>`;
+
+            container.append(typographyHtml, colorsHtml, assetsHtml, guidelinesHtml);
+        }
+
+        function saveFigmaLink() {
+            const link = $('#figma-link').val();
+            if (!link) {
+                showToast('Please enter a Figma link');
+                return;
+            }
+            localStorage.setItem(`figma_${comp}`, link);
+            showToast('Figma link saved! 🎨');
+        }
+
+        function loadFigmaLink() {
+            const saved = localStorage.getItem(`figma_${comp}`);
+            if (saved) {
+                $('#figma-link').val(saved);
+            }
+        }
+
+        function toggleTabsPanel() {
+            $('#tabs-panel').toggleClass('open');
+            $('#tabs-toggle').toggleClass('active');
+        }
+
+        function toggleDeviceControls() {
+            $('#device-controls').toggleClass('collapsed');
+        }
+
+        function setSize(size, btn) {
+            $('.device-btn').removeClass('active');
+            $(btn).addClass('active');
+
+            const iframe = $('#preview-iframe');
+            iframe.removeClass('mobile tablet desktop');
+            iframe.addClass(size);
+        }
+
+        function showTab(tabId, btn) {
+            $('.tab-btn').removeClass('active');
+            $(btn).addClass('active');
+            $('.view-panel').removeClass('active');
+            $('#' + tabId + '-tab').addClass('active');
+        }
+
+        function copyCode(id) {
+            const code = document.getElementById(id).textContent;
+            navigator.clipboard.writeText(code);
+            showToast("Code copied! 📋");
+        }
+
+        function showToast(msg) {
+            const toast = $(`<div class="toast-msg">${msg}</div>`);
+            $('#toastContainer').append(toast);
+            setTimeout(() => toast.fadeOut(() => toast.remove()), 3000);
+        }
+
+        function openInNewTab() {
+            const standaloneUrl = `test-component.html?comp=${comp}`;
+            window.open(standaloneUrl, '_blank');
+        }
+    </script>
+</body>
+
+
+</html>

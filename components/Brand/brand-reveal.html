@@ -1,0 +1,78 @@
+<section class="about__section" id="brandRevealComponent">
+    <div class="img">
+        <img src="assets/img/22.png" id="revealFanImg" alt="Fan Sculpture" />
+    </div>
+    <div class="reveal_contents">
+        <p class="revealText">We didn’t come from the fan industry. We came from the design <br />
+            world and couldn’t ignore what sat at the center of every room. </p>
+        <p class="revealText">Everything else had evolved: furniture, lighting, layout. But fan <br />
+            design? No one had rethought them. </p>
+        <p class="revealText">That’s when Fanzart began.</p>
+        <p class="revealText">An era of new fan design.</p>
+        <p class="revealText">Fan designed like sculpture.</p>
+        <p class="revealText">Engineered for silence. Sculpted to belong.</p>
+        <p class="revealText">Built for homes that care how they feel not just how they function.</p>
+    </div>
+
+    <script>
+        (function () {
+            // Check if GSAP and ScrollTrigger are available, else fallback or inject
+            function initReveal() {
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    // Rotate image on scroll
+                    gsap.to("#revealFanImg", {
+                        rotation: -180,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: "#brandRevealComponent",
+                            start: "top 80%",
+                            end: "bottom 20%",
+                            scrub: 1
+                        }
+                    });
+
+                    // Reveal text on scroll logic
+                    const texts = document.querySelectorAll('#brandRevealComponent .revealText');
+                    texts.forEach(text => {
+                        gsap.to(text, {
+                            color: "#121212",
+                            duration: 1,
+                            scrollTrigger: {
+                                trigger: text,
+                                start: "top 80%",
+                                toggleActions: "play none none reverse"
+                            }
+                        });
+                    });
+                } else {
+                    // Simple Intersection Observer fallback
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.style.color = "#121212";
+                            }
+                        });
+                    }, { threshold: 0.5 });
+                    document.querySelectorAll('#brandRevealComponent .revealText').forEach(t => observer.observe(t));
+                }
+            }
+
+            // Load GSAP if missing (for the library viewer/builder)
+            if (typeof gsap === 'undefined') {
+                const script = document.createElement('script');
+                script.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js";
+                script.onload = () => {
+                    const stScript = document.createElement('script');
+                    stScript.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js";
+                    stScript.onload = initReveal;
+                    document.head.appendChild(stScript);
+                };
+                document.head.appendChild(script);
+            } else {
+                initReveal();
+            }
+        })();
+    </script>
+</section>

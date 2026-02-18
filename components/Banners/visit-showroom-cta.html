@@ -1,0 +1,109 @@
+<section class="showroom___wrapper" id="visitShowroomSection">
+    <div id="showroomBgScale"></div>
+    <div class="container">
+        <div class="main_wrap">
+            <div class="row">
+                <div class="col-12 col-md-12 col-lg-5">
+                    <div class="sticky_title">
+                        <h2 class="title42 txtWhite" data-aos="fade-up" data-aos-duration="1000">Stylish Fans, Your
+                            Finish</h2>
+                        <p class="font_18 txtWhite-2" data-aos="fade-up" data-aos-duration="1500">
+                            We believe comfort should reflect character. Choose colours, textures, finishes, or
+                            co-create with us from the ground up.
+                        </p>
+                        <a href="javascript:" class="btns btnWhite" data-aos="fade-up" data-aos-duration="2000">
+                            <div class="bg"></div>
+                            <div class="btnText">
+                                <span>Visit Showroom</span>
+                                <span>Visit Showroom</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-12 col-lg-4 offset-lg-3">
+                    <div class="item_cards" id="showroomCards">
+                        <div class="card_box">
+                            <img src="assets/img/home/showroom/1.png" alt="Option 1" />
+                            <p>3,600+ Colour Combinations</p>
+                        </div>
+                        <div class="card_box">
+                            <img src="assets/img/home/showroom/2.png" alt="Option 2" />
+                            <p>Material & Finish Customisation</p>
+                        </div>
+                        <div class="card_box">
+                            <img src="assets/img/home/showroom/3.png" alt="Option 3" />
+                            <p>Design-from-Scratch for Signature Projects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            function initShowroom() {
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    if (window.innerWidth >= 1024) {
+                        let tl = gsap.timeline({
+                            scrollTrigger: {
+                                trigger: "#visitShowroomSection",
+                                start: "top top",
+                                end: "bottom 30%",
+                                scrub: true,
+                                pin: true,
+                            },
+                        });
+
+                        tl.to("#showroomCards", { yPercent: -65 }, 0);
+                        tl.to("#showroomBgScale", { scale: 1.2, ease: "none" }, 0);
+                    }
+                }
+            }
+
+            if (typeof gsap === 'undefined') {
+                const script = document.createElement('script');
+                script.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js";
+                script.onload = () => {
+                    const stScript = document.createElement('script');
+                    stScript.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js";
+                    stScript.onload = initShowroom;
+                    document.head.appendChild(stScript);
+                };
+                document.head.appendChild(script);
+            } else {
+                initShowroom();
+            }
+        })();
+    </script>
+
+    <script>
+        (function() {
+            function initAOS() {
+                if (typeof AOS !== 'undefined') {
+                    AOS.init({
+                        duration: 1000,
+                        once: true
+                    });
+                }
+            }
+
+            if (typeof AOS === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://unpkg.com/aos@next/dist/aos.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://unpkg.com/aos@next/dist/aos.js";
+                script.onload = initAOS;
+                document.head.appendChild(script);
+            } else {
+                initAOS();
+            }
+        })();
+    </script>
+</section>

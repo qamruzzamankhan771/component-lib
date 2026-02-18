@@ -1,0 +1,64 @@
+.ban_cards_section {
+  padding-block: 14px;
+  background: #efecd6;
+
+  ul {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    @media screen and (max-width: 767px) {
+      align-items: flex-start;
+      gap: 24px 16px;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-inline: 64px;
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #2c4143;
+        top: 50%;
+        transform: translateY(-50%);
+        @media screen and (max-width: 767px) {
+          display: none;
+        }
+      }
+      @media screen and (max-width: 767px) {
+        padding: 0;
+        flex-direction: column;
+        width: calc(50% - 16px);
+        align-items: flex-start;
+      }
+      h5 {
+        color:  #2C4143;
+        font-variant-numeric: lining-nums proportional-nums;
+        font-family: "Raleway", sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        line-height: 150%; /* 27px */
+      }
+
+      &:first-child {
+        padding-left: 0px;
+        &::before {
+          display: none;
+        }
+      }
+      &:last-child {
+        padding-right: 0px;
+      }
+    }
+  }
+}

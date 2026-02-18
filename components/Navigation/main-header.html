@@ -1,0 +1,133 @@
+<header class="header__wrapper" id="headerComponent">
+    <div class="container">
+        <nav class="navbar_wrap">
+            <div class="navbar_flex">
+                <a href="#" class="logo">
+                    <img src="assets/img/icons/logo.svg" alt="Logo" />
+                </a>
+
+                <ul class="nav_list" id="humbuger_list">
+                    <li><a href="#"><span>About Us</span></a></li>
+                    <li>
+                        <div class="dropdown_wrap">
+                            <button class="dropdown_toggle"><span>Ceiling Fans</span></button>
+                            <div class="dropdown_menu megaMenu2">
+                                <div class="linksWrap">
+                                    <div class="container">
+                                        <div class="fan_categroy_list_flex">
+                                            <div class="category_cards">
+                                                <a href="#" class="title_flex">
+                                                    <h4>By Specialty</h4>
+                                                    <img src="https://antigravity-ai.github.io/fanzart-assets/header-1.png"
+                                                        alt="" />
+                                                </a>
+                                                <ul class="unordered_links_list">
+                                                    <li><a href="#">Ceiling Fans with Light</a></li>
+                                                    <li><a href="#">Crystal Fandelier</a></li>
+                                                    <li><a href="#">Exotic Fandelier</a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="category_cards">
+                                                <a href="#" class="title_flex">
+                                                    <h4>By Room</h4>
+                                                    <img src="https://antigravity-ai.github.io/fanzart-assets/header-2.png"
+                                                        alt="" />
+                                                </a>
+                                                <ul class="unordered_links_list">
+                                                    <li><a href="#">Living Room</a></li>
+                                                    <li><a href="#">Bedroom</a></li>
+                                                    <li><a href="#">Kitchen</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="#"><span>Browse All</span></a></li>
+                    <li><a href="#"><span>Contact Us</span></a></li>
+                </ul>
+            </div>
+
+            <ul class="nav_cart">
+                <li>
+                    <a href="#" class="heart">
+                        <img src="assets/img/icons/heart.svg" alt="Wishlist" />
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="cart">
+                        <img src="assets/img/icons/cart.svg" alt="Cart" />
+                        <div class="count">3</div>
+                    </a>
+                </li>
+                <li>
+                    <button class="btn_humbuger" id="btnHumbuger"></button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <script>
+        (function () {
+            const header = document.getElementById('headerComponent');
+            const humbugerBtn = header.querySelector("#btnHumbuger");
+            const humbugerList = header.querySelector("#humbuger_list");
+
+            window.addEventListener("scroll", function () {
+                if (window.scrollY > 10) {
+                    header.classList.add("top");
+                } else {
+                    header.classList.remove("top");
+                }
+            });
+
+            if (humbugerBtn) {
+                humbugerBtn.addEventListener("click", () => {
+                    humbugerList.classList.toggle("show");
+                    humbugerBtn.classList.toggle("close");
+                    header.classList.toggle("active");
+                });
+            }
+
+            header.querySelectorAll(".dropdown_toggle").forEach((button) => {
+                const dropdownMenu = button.nextElementSibling;
+                button.addEventListener("mouseenter", () => {
+                    if (window.innerWidth > 991) {
+                        header.querySelectorAll(".dropdown_menu").forEach((menu) => {
+                            if (menu !== dropdownMenu) {
+                                menu.classList.remove("show");
+                                menu.previousElementSibling.classList.remove("active");
+                            }
+                        });
+                        dropdownMenu.classList.add("show");
+                        button.classList.add("active");
+                    }
+                });
+
+                button.parentElement.addEventListener("mouseleave", () => {
+                    if (window.innerWidth > 991) {
+                        dropdownMenu.classList.remove("show");
+                        button.classList.remove("active");
+                    }
+                });
+
+                button.addEventListener("click", (e) => {
+                    if (window.innerWidth <= 991) {
+                        e.preventDefault();
+                        const isOpen = dropdownMenu.classList.contains("show");
+                        header.querySelectorAll(".dropdown_menu").forEach((menu) => {
+                            menu.classList.remove("show");
+                            menu.previousElementSibling.classList.remove("active");
+                        });
+                        if (!isOpen) {
+                            dropdownMenu.classList.add("show");
+                            button.classList.add("active");
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+</header>

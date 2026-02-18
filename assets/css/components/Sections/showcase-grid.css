@@ -1,0 +1,83 @@
+.showcase__wrapper {
+  padding: 80px 0;
+}
+.showcase__wrapper .contents {
+  max-width: 562px;
+  margin-bottom: 48px;
+}
+.showcase__wrapper .contents h2 {
+  margin-bottom: 16px;
+}
+.showcase__wrapper .contents p {
+  margin: 0;
+}
+.showcase__wrapper .showcase_card {
+  position: relative;
+  height: 374px;
+  overflow: hidden;
+  cursor: pointer;
+}
+@media screen and (max-width: 991px) {
+  .showcase__wrapper .showcase_card {
+    height: 100%;
+  }
+}
+.showcase__wrapper .showcase_card img {
+  border-radius: 8px;
+}
+.showcase__wrapper .showcase_card h4 {
+  color: #121212;
+  text-align: center;
+  font-family: "Marcellus", serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  width: fit-content;
+  margin: 24px auto 0 auto;
+  border-bottom: 2px solid transparent;
+}
+@media screen and (max-width: 767px) {
+  .showcase__wrapper .showcase_card .btn_wrap {
+    display: none;
+  }
+}
+.showcase__wrapper .showcase_card .btn_wrap::before {
+  content: "";
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.showcase__wrapper .showcase_card .btn_wrap .btnWhite {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  transition: all 0.3s ease-in-out;
+  visibility: hidden;
+  opacity: 0;
+}
+.showcase__wrapper .showcase_card:hover h4 {
+  border-bottom: 2px solid #1F2022;
+}
+@media screen and (max-width: 767px) {
+  .showcase__wrapper .showcase_card:hover .btn_wrap {
+    display: none;
+  }
+}
+.showcase__wrapper .showcase_card:hover .btn_wrap .btnWhite {
+  bottom: 26%;
+  visibility: visible;
+  opacity: 1;
+}
+@media screen and (max-width: 1024px) {
+  .showcase__wrapper .showcase_card:hover .btn_wrap .btnWhite {
+    bottom: 30%;
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "name": "component-collections",
+    "version": "1.0.0",
+    "description": "Component Library for UI",
+    "main": "index.html",
+    "scripts": {
+        "sass:watch": "sass --watch assets/scss/app.scss:assets/css/app.css",
+        "sass:build": "sass assets/scss/app.scss:assets/css/app.css && npm run build:components",
+        "build:components": "node scripts/compile-components.js",
+        "serve": "npx serve .",
+        "dev": "npx -y browser-sync start --server --files '*.html, assets/css/*.css, assets/js/*.js' --watch"
+    },
+    "devDependencies": {
+        "sass": "^1.77.0"
+    }
+}

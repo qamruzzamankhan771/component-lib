@@ -1,0 +1,106 @@
+@use "variables" as *;
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+*:focus,
+*:hover {
+    outline: none;
+    text-decoration: none;
+}
+
+figure {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+body {
+    font-size: $font-size-base;
+    font-family: $font-family-primary;
+    color: $text-color;
+    font-weight: $font-weight-medium;
+    line-height: 150%;
+    background-color: $white;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: $font-family-secondary;
+    font-weight: $font-weight-semibold;
+    letter-spacing: -1.16px;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: $font-size-h1;
+
+    @media screen and (max-width: $breakpoint-lg) {
+        font-size: 40px;
+    }
+}
+
+h2 {
+    font-size: $font-size-h2;
+    line-height: 130%;
+    letter-spacing: -0.8px;
+
+    @media screen and (max-width: $breakpoint-md) {
+        font-size: 28px;
+    }
+}
+
+h3 {
+    font-size: $font-size-h3;
+
+    @media screen and (max-width: $breakpoint-md) {
+        font-size: 28px;
+    }
+}
+
+h4 {
+    font-size: $font-size-h4;
+}
+
+h5 {
+    font-size: $font-size-h5;
+}
+
+p {
+    color: $text-muted;
+    margin-bottom: 1rem;
+}
+
+.container {
+    @media screen and (min-width: $breakpoint-xl) {
+        max-width: 1116px;
+    }
+}
+
+.mobile_img {
+    display: none;
+
+    @media screen and (max-width: $breakpoint-md) {
+        display: block;
+    }
+}
+
+.desktop_img {
+    display: block;
+
+    @media screen and (max-width: $breakpoint-md) {
+        display: none;
+    }
+}

@@ -1,0 +1,111 @@
+<section class="cook__section">
+    <div class="container">
+        <h2 class="simmr-title-40 text-center">Cook, Connect, Celebrate</h2>
+        <div class="swiper__wrapper">
+            <div class="swiper mySwiper cook_swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide swiper_item">
+                        <video muted loop playsinline
+                            src="https://res.cloudinary.com/dxtd19nyl/video/upload/v1731480794/-a95a-425c-8fa2-0026dae10bf3_kmcmfi.mp4"></video>
+                        <div class="video_btn_wrap">
+                            <img class="play_btn" src="assets/img/simmr/home/cook/play-btn.svg" />
+                            <img class="pause_btn" src="assets/img/simmr/home/cook/pause-btn.svg" />
+                        </div>
+                        <div class="video_content">
+                            <p>
+                                “Bring the world to your kitchen with authentic recipes and smart tech.”
+                            </p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide swiper_item">
+                        <video muted loop playsinline
+                            src="https://res.cloudinary.com/dxtd19nyl/video/upload/v1731480794/-a95a-425c-8fa2-0026dae10bf3_kmcmfi.mp4"></video>
+                        <div class="video_btn_wrap">
+                            <img class="play_btn" src="assets/img/simmr/home/cook/play-btn.svg" />
+                            <img class="pause_btn" src="assets/img/simmr/home/cook/pause-btn.svg" />
+                        </div>
+                        <div class="video_content">
+                            <p>
+                                “Experience the joy of perfectly cooked meals every single time.”
+                            </p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide swiper_item">
+                        <video muted loop playsinline
+                            src="https://res.cloudinary.com/dxtd19nyl/video/upload/v1731480794/-a95a-425c-8fa2-0026dae10bf3_kmcmfi.mp4"></video>
+                        <div class="video_btn_wrap">
+                            <img class="play_btn" src="assets/img/simmr/home/cook/play-btn.svg" />
+                            <img class="pause_btn" src="assets/img/simmr/home/cook/pause-btn.svg" />
+                        </div>
+                        <div class="video_content">
+                            <p>
+                                “Unleash your inner chef with guided smart cooking technology.”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const initSwiper = () => {
+            var Cookswiper = new Swiper(".cook_swiper", {
+                slidesPerView: 1.4,
+                spaceBetween: 24,
+                freeMode: true,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    768: { slidesPerView: 2 },
+                    991: { slidesPerView: 3 },
+                },
+            });
+
+            let videos = document.querySelectorAll(".cook_swiper video");
+            let playBtns = document.querySelectorAll(".play_btn");
+            let pauseBtns = document.querySelectorAll(".pause_btn");
+            let videoBtnWraps = document.querySelectorAll(".video_btn_wrap");
+
+            videoBtnWraps.forEach((item, index) => {
+                item.addEventListener("click", () => {
+                    videos.forEach((video, i) => {
+                        if (i !== index && !video.paused) {
+                            video.pause();
+                            if (playBtns[i]) playBtns[i].style.display = "block";
+                            if (pauseBtns[i]) pauseBtns[i].style.display = "none";
+                        }
+                    });
+
+                    if (videos[index].paused) {
+                        videos[index].play();
+                        if (playBtns[index]) playBtns[index].style.display = "none";
+                        if (pauseBtns[index]) pauseBtns[index].style.display = "block";
+                    } else {
+                        videos[index].pause();
+                        if (playBtns[index]) playBtns[index].style.display = "block";
+                        if (pauseBtns[index]) pauseBtns[index].style.display = "none";
+                    }
+                });
+            });
+
+            videos.forEach((item, index) => {
+                item.addEventListener("ended", () => {
+                    if (playBtns[index]) playBtns[index].style.display = "block";
+                    if (pauseBtns[index]) pauseBtns[index].style.display = "none";
+                });
+            });
+        };
+
+        if (document.readyState === 'complete') {
+            initSwiper();
+        } else {
+            window.addEventListener('load', initSwiper);
+        }
+    })();
+</script>

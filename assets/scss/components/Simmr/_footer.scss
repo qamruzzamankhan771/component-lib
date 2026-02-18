@@ -1,0 +1,99 @@
+@use "../../variables" as *;
+@use "utils" as *;
+
+.footer__section {
+    background: #151515;
+    height: 100%;
+    width: 100%;
+
+    .footer_content {
+        display: flex;
+        justify-content: space-between;
+        padding-block: 72px 90px;
+
+        @media screen and (max-width: 768px) {
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding-block: 50px 44px;
+        }
+
+        .footer__list {
+            display: flex;
+            gap: 40px;
+            padding: 0px;
+            margin: 0px;
+
+            @media screen and (max-width: 768px) {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            li {
+                a {
+                    color: #8a8f98;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: normal;
+
+                    @media screen and (max-width: 768px) {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+
+        .social_list {
+            display: flex;
+            gap: 24px;
+            padding: 0px;
+            margin: 0px;
+
+            li {
+                a {
+                    img {
+                        width: 20px;
+                        height: 20px;
+                    }
+                }
+            }
+        }
+    }
+
+    .footer__logo {
+        height: 100%;
+        width: 100%;
+        max-width: 1260px;
+        margin: 0 auto;
+
+        @media screen and (max-width: 768px) {
+            padding-inline: 12px;
+        }
+
+        a {
+            height: 100%;
+            width: 100%;
+            display: inline-block;
+
+            img {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .desktop_view {
+        @media screen and (max-width: 767px) {
+            display: none;
+        }
+    }
+
+    .mobile_view {
+        @media screen and (min-width: 768px) {
+            display: none;
+        }
+    }
+}

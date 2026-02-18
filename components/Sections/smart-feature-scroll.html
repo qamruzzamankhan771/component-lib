@@ -1,0 +1,91 @@
+<section class="smart__silent__wrapper" id="smartFeatureSection">
+    <div class="wrapper">
+        <img src="assets/img/home/story/bg.png" class="bg" id="smartBg" alt="Background" />
+
+        <div class="contents">
+            <h2 class="title42 txtDark">Artisan Craft. Cutting-Edge Function.</h2>
+            <p class="font_18 txtDarkLight">Luxury fans that think and move with purpose, merging form and performance.
+            </p>
+        </div>
+
+        <ul class="card_list">
+            <li>
+                <div class="smart_card" id="featFirst">
+                    <img src="assets/img/home/smart/1.svg" alt="Handcrafted" />
+                    <div class="details">
+                        <h4>Handcrafted</h4>
+                        <p>Built with care, finished with intention.</p>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="smart_card" id="featSecond">
+                    <img src="assets/img/home/smart/2.svg" alt="Summer-Winter" />
+                    <div class="details">
+                        <h4>Summer-Winter</h4>
+                        <p>Dual-direction airflow at a tap.</p>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="smart_card" id="featThird">
+                    <img src="assets/img/home/smart/3.svg" alt="Efficiency" />
+                    <div class="details">
+                        <h4>Efficiency</h4>
+                        <p>Low power, high performance engineering.</p>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="smart_card" id="featFourth">
+                    <img src="assets/img/home/smart/4.svg" alt="Whisper Silent" />
+                    <div class="details">
+                        <h4>Whisper Silent</h4>
+                        <p>Designed to disappear into ambience.</p>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        (function () {
+            function initSmartScroll() {
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    if (window.innerWidth >= 1024) {
+                        const tl = gsap.timeline({
+                            scrollTrigger: {
+                                trigger: "#smartFeatureSection",
+                                start: "top top",
+                                end: "+=1000",
+                                scrub: true,
+                                pin: true,
+                            },
+                        });
+
+                        tl.to("#featFirst", { top: "15%", left: "10%" }, "start")
+                            .to("#featSecond", { top: "60%", left: "15%" }, "start")
+                            .to("#featThird", { top: "65%", left: "45%" }, "start")
+                            .to("#featFourth", { top: "15%", left: "75%" }, "start");
+                    }
+                }
+            }
+
+            if (typeof gsap === 'undefined') {
+                const script = document.createElement('script');
+                script.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js";
+                script.onload = () => {
+                    const stScript = document.createElement('script');
+                    stScript.src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js";
+                    stScript.onload = initSmartScroll;
+                    document.head.appendChild(stScript);
+                };
+                document.head.appendChild(script);
+            } else {
+                initSmartScroll();
+            }
+        })();
+    </script>
+</section>

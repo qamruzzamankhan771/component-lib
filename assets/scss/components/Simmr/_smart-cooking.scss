@@ -1,0 +1,56 @@
+@use "../../variables" as *;
+@use "utils" as *;
+
+.smart__section {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    padding-block: 124px;
+
+    @media screen and (max-width: 991px) {
+        padding-block: 70px 0px;
+        height: 640px;
+    }
+
+    .smart_images {
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        overflow: hidden;
+
+        .desktop_img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+
+            @media screen and (max-width: 991px) {
+                display: none;
+            }
+        }
+
+        .mobile_img {
+            display: none;
+
+            @media screen and (max-width: 991px) {
+                display: block;
+                height: 642px;
+                width: 100%;
+            }
+        }
+    }
+
+    .smart_content {
+        h2 {
+            max-width: 390px;
+        }
+
+        p {
+            max-width: 390px;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+    }
+}

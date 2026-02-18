@@ -1,0 +1,28 @@
+.footer_minimal {
+  background: #f8f9fa;
+  color: #677071;
+  font-size: 14px;
+}
+.footer_minimal .border-top {
+  border-color: rgba(44, 65, 67, 0.1) !important;
+}
+.footer_minimal p {
+  color: #677071;
+  margin: 0;
+}
+.footer_minimal a {
+  color: #677071;
+  transition: color 0.3s ease;
+}
+.footer_minimal a:hover {
+  color: #346EF1;
+}
+.footer_minimal img {
+  opacity: 0.8;
+  filter: grayscale(1);
+  transition: all 0.3s ease;
+}
+.footer_minimal img:hover {
+  opacity: 1;
+  filter: none;
+}

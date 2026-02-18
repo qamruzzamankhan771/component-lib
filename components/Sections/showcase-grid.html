@@ -1,0 +1,99 @@
+<section class="showcase__wrapper">
+    <div class="container">
+        <div class="contents text-center mb-5">
+            <h2 class="title42 txtDark" data-aos="fade-up" data-aos-duration="1000">A Curated Showcase of Statement
+                Makers.</h2>
+            <p class="font_18 txtDarkLight" data-aos="fade-up" data-aos-duration="1500">From tasteful ceiling fans to
+                fandelier elegance, our collection is built to mesmerize.</p>
+        </div>
+        <div class="row row-gap-4 justify-content-center">
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="showcase_card" data-aos="fade-up" data-aos-duration="2000">
+                    <img src="assets/img/specialty/1.png" class="img-fluid" alt="Hugger Fans" />
+                    <h4>Hugger Fans</h4>
+                    <a href="#" class="btn_wrap">
+                        <button class="btns btnDark">
+                            <div class="bg"></div>
+                            <div class="btnText">
+                                <span>Explore</span>
+                                <span>Explore</span>
+                            </div>
+                        </button>
+                    </a>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="showcase_card" data-aos="fade-up" data-aos-duration="2200">
+                    <img src="assets/img/specialty/2.png" class="img-fluid" alt="Fandelier Fans" />
+                    <h4>Fandelier Fans</h4>
+                    <a href="#" class="btn_wrap">
+                        <button class="btns btnDark">
+                            <div class="bg"></div>
+                            <div class="btnText">
+                                <span>Explore</span>
+                                <span>Explore</span>
+                            </div>
+                        </button>
+                    </a>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="showcase_card" data-aos="fade-up" data-aos-duration="2400">
+                    <img src="assets/img/specialty/3.png" class="img-fluid" alt="Ceiling & Light" />
+                    <h4>Ceiling & Light</h4>
+                    <a href="#" class="btn_wrap">
+                        <button class="btns btnDark">
+                            <div class="bg"></div>
+                            <div class="btnText">
+                                <span>Explore</span>
+                                <span>Explore</span>
+                            </div>
+                        </button>
+                    </a>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="showcase_card" data-aos="fade-up" data-aos-duration="2600">
+                    <img src="assets/img/specialty/4.png" class="img-fluid" alt="Designer Fans" />
+                    <h4>Designer Fans</h4>
+                    <a href="#" class="btn_wrap">
+                        <button class="btns btnDark">
+                            <div class="bg"></div>
+                            <div class="btnText">
+                                <span>Explore</span>
+                                <span>Explore</span>
+                            </div>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            function initAOS() {
+                if (typeof AOS !== 'undefined') {
+                    AOS.init({
+                        duration: 1000,
+                        once: true
+                    });
+                }
+            }
+
+            if (typeof AOS === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://unpkg.com/aos@next/dist/aos.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://unpkg.com/aos@next/dist/aos.js";
+                script.onload = initAOS;
+                document.head.appendChild(script);
+            } else {
+                initAOS();
+            }
+        })();
+    </script>
+</section>

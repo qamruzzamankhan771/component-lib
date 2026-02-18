@@ -1,0 +1,108 @@
+<section class="testimonials__wrapper" id="testimonialSliderComponent">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8">
+                <div class="text-center mb-5">
+                    <h2 class="title42 txtDark" data-aos="fade-up">Where Beautiful Rooms Breathe</h2>
+                    <p class="font_18 txtDarkLight" data-aos="fade-up" data-aos-delay="100">Our fans don’t demand
+                        attention. They simply belong in homes designed with care.</p>
+                </div>
+
+                <div class="quote-icon mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <img src="assets/img/testimonials/quote.svg" alt="Quote" />
+                </div>
+
+                <div class="swiper testimonialSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-content">
+                                <p>“From the moment we installed our fan, the room transformed—not just in comfort, but
+                                    in character. The craftsmanship is impeccable, the design flawless. It doesn’t just
+                                    circulate air—it circulates admiration.”</p>
+                                <div class="author">
+                                    <h6>Sonia Kapoor</h6>
+                                    <span>Interior Designer, Studio Lux</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-content">
+                                <p>“The silence is what struck me first. Our Fanzart fan operates with a whisper,
+                                    providing a gentle breeze that makes our living room the perfect place to unwind
+                                    after a long day. Pure luxury.”</p>
+                                <div class="author">
+                                    <h6>Rahul Mehta</h6>
+                                    <span>Architect, Urban Spaces</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-controls mt-4">
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            function initSwiper() {
+                if (typeof Swiper !== 'undefined') {
+                    new Swiper('.testimonialSwiper', {
+                        slidesPerView: 1,
+                        spaceBetween: 30,
+                        loop: true,
+                        pagination: { el: '.swiper-pagination', clickable: true },
+                        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                        autoplay: { delay: 5000 }
+                    });
+                }
+            }
+
+            if (typeof Swiper === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js";
+                script.onload = initSwiper;
+                document.head.appendChild(script);
+            } else {
+                initSwiper();
+            }
+        })();
+    </script>
+
+    <script>
+        (function() {
+            function initAOS() {
+                if (typeof AOS !== 'undefined') {
+                    AOS.init({
+                        duration: 1000,
+                        once: true
+                    });
+                }
+            }
+
+            if (typeof AOS === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://unpkg.com/aos@next/dist/aos.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://unpkg.com/aos@next/dist/aos.js";
+                script.onload = initAOS;
+                document.head.appendChild(script);
+            } else {
+                initAOS();
+            }
+        })();
+    </script>
+</section>

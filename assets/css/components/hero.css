@@ -1,0 +1,136 @@
+.ban_section {
+  padding-block: 100px 40px;
+  background: #2c4143;
+  overflow: hidden;
+  position: relative;
+}
+.ban_section::after {
+  content: "";
+  position: absolute;
+  bottom: -2%;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: url("/assets/img/home/ban-vec.svg") no-repeat;
+}
+@media screen and (min-width: 1300px) {
+  .ban_section::after {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    bottom: -18%;
+  }
+}
+@media screen and (min-width: 1400px) {
+  .ban_section::after {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    bottom: -8%;
+  }
+}
+@media screen and (min-width: 1500px) {
+  .ban_section::after {
+    width: 112%;
+    background-size: cover;
+    bottom: -14%;
+    background: url("/assets/img/home/ban-lg-vec.svg") no-repeat;
+  }
+}
+@media screen and (min-width: 1700px) {
+  .ban_section::after {
+    width: 100%;
+    background-size: cover;
+    bottom: -14%;
+    background: url("/assets/img/home/ban-lg-vec.svg") no-repeat;
+  }
+}
+@media screen and (max-width: 1300px) {
+  .ban_section::after {
+    bottom: -18%;
+    right: 0%;
+    width: 106%;
+    height: 100%;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .ban_section::after {
+    bottom: -30%;
+    background-size: contain;
+  }
+}
+@media screen and (max-width: 991px) {
+  .ban_section::after {
+    height: 400px;
+    right: 0;
+    width: 54%;
+    left: auto;
+    background: url("/assets/img/home/ban-mob-vec.svg") no-repeat;
+    background-size: cover;
+  }
+}
+@media screen and (max-width: 767px) {
+  .ban_section::after {
+    bottom: -2%;
+    left: 0;
+    width: 100%;
+    height: 500px;
+  }
+}
+@media screen and (max-width: 350px) {
+  .ban_section::after {
+    height: 360px;
+  }
+}
+@media screen and (max-width: 991px) {
+  .ban_section {
+    padding-block: 128px 0px;
+  }
+}
+.ban_section .ban_content_wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+  z-index: 4;
+}
+@media screen and (max-width: 767px) {
+  .ban_section .ban_content_wrap {
+    align-items: center;
+    padding-bottom: 40px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .ban_section .ban_content_wrap h1 {
+    text-align: center;
+  }
+}
+@media screen and (max-width: 500px) {
+  .ban_section .ban_content_wrap h1 {
+    text-align: center;
+    max-width: 294px;
+  }
+}
+.ban_section .ban_content_wrap p {
+  color: #efecd6;
+  padding-block: 24px 32px;
+}
+@media screen and (max-width: 767px) {
+  .ban_section .ban_content_wrap p {
+    text-align: center;
+  }
+}
+.ban_section .ban_content_wrap .btnwhite span {
+  padding-inline: 46px;
+}
+.ban_section .ban_img_wrap {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.ban_section .ban_img_wrap img {
+  height: 100%;
+  width: 100%;
+}

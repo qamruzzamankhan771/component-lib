@@ -1,0 +1,50 @@
+<section class="our__story__wrapper">
+    <div class="container">
+        <div class="story_wrap">
+            <img src="assets/img/home/story/bg.png" class="img-fluid d-none d-md-block" alt="Our Story" />
+            <img src="assets/img/home/story/bg-mobile.png" class="img-fluid d-block d-md-none"
+                alt="Our Story Mobile" />
+            <div class="contents">
+                <h2 class="title42 txtDark" data-aos="fade-up" data-aos-duration="1000">We Didn’t See Fans as Machines.
+                    We Saw Them as Sculptures</h2>
+                <p class="font_18 txtDarkLight" data-aos="fade-up" data-aos-duration="1500">Fanzart began with a belief
+                    that air can be art, and comfort can be curated. The centerpiece of every room should be expressive,
+                    elegant with the power to shape silence, movement, and mood.</p>
+                <a href="javascript:" class="btns btnDark" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="bg"></div>
+                    <div class="btnText">
+                        <span>Discover Our Journey</span>
+                        <span>Discover Our Journey</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            function initAOS() {
+                if (typeof AOS !== 'undefined') {
+                    AOS.init({
+                        duration: 1000,
+                        once: true
+                    });
+                }
+            }
+
+            if (typeof AOS === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://unpkg.com/aos@next/dist/aos.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://unpkg.com/aos@next/dist/aos.js";
+                script.onload = initAOS;
+                document.head.appendChild(script);
+            } else {
+                initAOS();
+            }
+        })();
+    </script>
+</section>

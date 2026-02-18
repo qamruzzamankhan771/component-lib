@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Component Test</title>
+    <link rel="stylesheet" href="assets/js/vendor/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        .component-wrapper {
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        /* Responsive Container */
+        .component-wrapper.mobile-view {
+            max-width: 375px;
+            margin: 0 auto;
+            border-left: 1px solid #e5e7eb;
+            border-right: 1px solid #e5e7eb;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .component-wrapper.tablet-view {
+            max-width: 768px;
+            margin: 0 auto;
+            border-left: 1px solid #e5e7eb;
+            border-right: 1px solid #e5e7eb;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .component-wrapper.desktop-view {
+            max-width: 100%;
+        }
+
+        /* Floating Device Controls */
+        .floating-controls {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+        }
+
+        .control-group {
+            background: white;
+            border-radius: 50px;
+            padding: 4px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .control-group.collapsed {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+        }
+
+        .control-group.collapsed .device-btn:not(.toggle-btn) {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            padding: 0;
+            margin: 0;
+            pointer-events: none;
+        }
+
+        .device-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .device-btn:hover {
+            background: #f3f4f6;
+            color: #346EF1;
+            transform: scale(1.05);
+        }
+
+        .device-btn.active {
+            background: #346EF1;
+            color: white;
+        }
+
+        .device-btn.active:hover {
+            background: #2557d6;
+        }
+
+        .toggle-btn {
+            background: #346EF1;
+            color: white;
+        }
+
+        .toggle-btn:hover {
+            background: #2557d6;
+            transform: scale(1.05);
+        }
+
+        .toggle-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .control-group:not(.collapsed) .toggle-btn svg {
+            transform: rotate(45deg);
+        }
+
+
+        .test-info {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(52, 110, 241, 0.95);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .test-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(52, 110, 241, 0.3);
+        }
+
+        .test-info svg {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="component-wrapper desktop-view" id="component-container">
+        <!-- Component will be loaded here -->
+    </div>
+
+    <div class="test-info" onclick="window.close()" title="Close this tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span id="component-name">Component Test</span>
+    </div>
+
+    <!-- Floating Device Controls -->
+    <div class="floating-controls">
+        <div class="control-group collapsed" id="device-controls">
+            <button class="device-btn toggle-btn" onclick="toggleDeviceControls()" title="Toggle device controls">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+            <button class="device-btn active" onclick="setDeviceSize('desktop', this)" title="Desktop">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+            </button>
+            <button class="device-btn" onclick="setDeviceSize('tablet', this)" title="Tablet">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                    <line x1="12" y1="18" x2="12" y2="18"></line>
+                </svg>
+            </button>
+            <button class="device-btn" onclick="setDeviceSize('mobile', this)" title="Mobile">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                    <line x1="12" y1="18" x2="12" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/vendor/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        function toggleDeviceControls() {
+            document.getElementById('device-controls').classList.toggle('collapsed');
+        }
+
+        function setDeviceSize(size, btn) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.device-btn').forEach(b => {
+                if (!b.classList.contains('toggle-btn')) {
+                    b.classList.remove('active');
+                }
+            });
+
+            // Add active class to clicked button
+            btn.classList.add('active');
+
+            // Update container class
+            const container = document.getElementById('component-container');
+            container.classList.remove('desktop-view', 'tablet-view', 'mobile-view');
+            container.classList.add(size + '-view');
+        }
+
+        $(document).ready(function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const comp = urlParams.get('comp');
+
+            if (!comp) {
+                document.getElementById('component-container').innerHTML =
+                    '<div style="padding: 40px; text-align: center;"><h2>No component specified</h2><p>Add ?comp=ComponentName to the URL</p></div>';
+                return;
+            }
+
+            // Update page title and info
+            const componentName = comp.split('/').pop().replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            document.getElementById('page-title').textContent = componentName + ' - Component Test';
+            document.getElementById('component-name').textContent = componentName;
+
+            // Construct component CSS path
+            const componentCssPath = comp.includes('/')
+                ? `assets/css/components/${comp}.css`
+                : `assets/css/components/${comp}.css`;
+
+            // Load component CSS
+            const cssLink = document.createElement('link');
+            cssLink.rel = 'stylesheet';
+            cssLink.href = componentCssPath;
+            document.head.appendChild(cssLink);
+
+            // Load component HTML
+            $.get('components/' + comp + '.html')
+                .done(function (html) {
+                    $('#component-container').html(html);
+
+                    // Initialize libraries
+                    if (typeof AOS !== 'undefined') {
+                        AOS.init({ once: true });
+                    }
+
+                    if (typeof Swiper !== 'undefined') {
+                        // Initialize common Swiper instances
+                        new Swiper('.mySwiperTestimonials', {
+                            slidesPerView: 1.2,
+                            spaceBetween: 24,
+                            breakpoints: {
+                                768: { slidesPerView: 2 },
+                                1024: { slidesPerView: 3 }
+                            }
+                        });
+
+                        new Swiper('.swiperTestimonials', {
+                            spaceBetween: 30,
+                            sliderPerView: 3,
+                            pagination: { el: '.swiper-pagination', clickable: true },
+                            navigation: {
+                                nextEl: '.swiper-button-next',
+                                prevEl: '.swiper-button-prev'
+                            }
+                        });
+                    }
+                })
+                .fail(function () {
+                    $('#component-container').html(
+                        '<div style="padding: 40px; text-align: center;">' +
+                        '<h2>Component not found</h2>' +
+                        '<p>Could not load: ' + comp + '</p>' +
+                        '</div>'
+                    );
+                });
+        });
+    </script>
+</body>
+
+</html>

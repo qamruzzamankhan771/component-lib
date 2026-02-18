@@ -1,0 +1,105 @@
+@use "../../variables" as *;
+
+// Simmr Typography Utilities
+.simmr-title-56 {
+    color: #fff;
+    font-size: 56px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: -1.12px;
+    margin: 0 0 16px 0;
+    font-family: "Roundo", sans-serif;
+
+    @media screen and (max-width: 767px) {
+        font-size: 36px;
+    }
+}
+
+.simmr-title-40 {
+    color: #151515;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0 0 16px 0;
+    font-family: "Roundo", sans-serif;
+
+    @media screen and (max-width: 767px) {
+        font-size: 30px;
+    }
+}
+
+.simmr-title-32 {
+    color: #151515;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0 0 16px 0;
+    font-family: "Roundo", sans-serif;
+}
+
+.simmr-title-18 {
+    color: #151515;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;
+    font-family: "Roundo", sans-serif;
+}
+
+.simmr-paragraph-16 {
+    color: #151515;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 170%;
+    margin: 0;
+}
+
+.simmr-paragraph-20 {
+    color: #151515;
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    margin: 0;
+}
+
+.simmr-btn-global {
+    display: inline-flex;
+    height: 52px;
+    padding: 19px 55px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: #151515;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: #333;
+        color: #fff;
+    }
+
+    &.stockBlack {
+        background: transparent;
+        border: 1px solid #151515;
+        color: #151515;
+
+        &:hover {
+            background: #151515;
+            color: #fff;
+        }
+    }
+}

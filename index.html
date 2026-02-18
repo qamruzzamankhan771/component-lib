@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Lib - UI Kit</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/component-icon.svg">
+    <link rel="stylesheet" href="assets/js/vendor/css/bootstrap.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=roundo@300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #346EF1;
+            --secondary: #2c4143;
+            --accent: #efecd6;
+            --bg-light: #f8f9fa;
+            --text-main: #2c4143;
+            --text-muted: #677071;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 280px;
+            --sidebar-collapsed-width: 85px;
+        }
+
+        body {
+            background-color: transparent;
+            background-attachment: fixed;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Mesh Gradient Background Animation */
+        .mesh-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: #fff;
+            filter: blur(100px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .mesh-ball {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            animation: moveAround 25s infinite linear alternate;
+        }
+
+        .ball-1 {
+            background: linear-gradient(135deg, #346ef1, #6366f1);
+            top: -10%;
+            left: -10%;
+            opacity: 0.5;
+        }
+
+        .ball-2 {
+            background: linear-gradient(135deg, #efecd6, #fde68a);
+            bottom: -10%;
+            right: -10%;
+            opacity: 0.6;
+            animation-delay: -5s;
+        }
+
+        .ball-3 {
+            background: linear-gradient(135deg, #2c4143, #4b5563);
+            top: 40%;
+            left: 30%;
+            opacity: 0.3;
+            animation-delay: -10s;
+        }
+
+        @keyframes moveAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(30vw, 20vh) rotate(360deg);
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 40px 15px;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+            overflow: hidden;
+            left: 0;
+        }
+
+        body.sidebar-closed .sidebar {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar-inner {
+            width: 240px;
+            padding-left: 5px;
+        }
+
+        body.sidebar-closed .logo-area h1,
+        body.sidebar-closed .category-link span {
+            display: none;
+        }
+
+        .logo-area {
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            height: 40px;
+        }
+
+        .logo-area img {
+            width: 54px;
+            height: 54px;
+            margin-right: 12px;
+        }
+
+
+        /* Category List */
+        .category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .category-item {
+            margin-bottom: 8px;
+        }
+
+        .category-link {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            color: var(--text-muted);
+            text-decoration: none !important;
+            border-radius: 14px;
+            transition: var(--transition);
+            font-weight: 500;
+            margin-bottom: 8px;
+            gap: 15px;
+        }
+
+        .category-link i {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 10px;
+            flex-shrink: 0;
+            font-style: normal;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        body.sidebar-closed .category-link {
+            padding: 5px;
+        }
+
+        .category-link:hover {
+            background: rgba(52, 110, 241, 0.05);
+            color: var(--primary);
+        }
+
+        .category-link.active i {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .category-link.active {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(52, 110, 241, 0.25);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 40px 60px;
+            transition: cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+            min-width: 0;
+        }
+
+        body.sidebar-closed .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.6) !important;
+            padding: 15px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Sidebar Toggle Button */
+        .sidebar-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            z-index: 1001;
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--bg-light);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .sidebar-toggle i {
+            width: 20px;
+            height: 2px;
+            background: var(--secondary);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .sidebar-toggle i::before,
+        .sidebar-toggle i::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-toggle i::before {
+            top: -6px;
+        }
+
+        .sidebar-toggle i::after {
+            bottom: -6px;
+        }
+
+        /* Page Builder Hover Button */
+        .builder-btn-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .builder-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white !important;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none !important;
+            transition: var(--transition);
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(52, 110, 241, 0.3);
+            white-space: nowrap;
+        }
+
+        .builder-btn span {
+            font-weight: 700;
+            width: 0;
+            opacity: 0;
+            transition: var(--transition);
+            margin-left: 0;
+        }
+
+        .builder-btn:hover {
+            width: 170px;
+            border-radius: 15px;
+            padding: 0 20px;
+            gap: 12px;
+        }
+
+        .builder-btn:hover span {
+            width: auto;
+            opacity: 1;
+            margin-left: 5px;
+        }
+
+        /* Stats Badge */
+        .stats-badge {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--primary);
+            position: relative;
+        }
+
+        .stats-badge span {
+            display: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .stats-badge:hover {
+            width: 180px;
+        }
+
+        .stats-badge:hover span {
+            display: inline;
+            margin-left: 10px;
+        }
+
+
+        .search-box {
+            position: relative;
+            width: 320px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: var(--white);
+            outline: none;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(52, 110, 241, 0.1);
+            width: 360px;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-weight: 700;
+            font-size: 36px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Component Grid */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        .comp-card {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .comp-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .comp-preview {
+            height: 200px;
+            background: #f8fafc;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .change-img-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            color: var(--secondary);
+            backdrop-filter: blur(4px);
+            z-index: 10;
+        }
+
+        .comp-card:hover .change-img-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .change-img-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .comp-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .comp-card:hover .comp-preview img {
+            transform: scale(1.05);
+        }
+
+        .comp-details {
+            padding: 30px;
+            flex: 1;
+        }
+
+        .comp-details h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 20px;
+            color: var(--secondary);
+        }
+
+        .comp-details p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .comp-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-comp {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none !important;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-view {
+            background: var(--primary);
+            color: var(--white) !important;
+            box-shadow: 0 4px 12px rgba(52, 110, 241, 0.2);
+        }
+
+        .btn-view:hover {
+            background: #2558d0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(52, 110, 241, 0.3);
+        }
+
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            flex: 0 0 48px;
+            background: var(--bg-light);
+            color: var(--text-main) !important;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-icon:hover {
+            background: var(--secondary);
+            color: var(--white) !important;
+            border-color: var(--secondary);
+        }
+
+        /* Toasts */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+        }
+
+        .toast-message {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsiveness */
+        @media (max-width: 992px) {
+            .main-content {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+            }
+
+            body.sidebar-open .sidebar {
+                left: 0;
+                width: 280px;
+                opacity: 1;
+            }
+        }
+
+        .comp-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="sidebar-closed">
+    <div class="mesh-gradient">
+        <div class="mesh-ball ball-1"></div>
+        <div class="mesh-ball ball-2"></div>
+        <div class="mesh-ball ball-3"></div>
+    </div>
+
+    <div class="app-wrapper">
+
+
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <div class="logo-area">
+                    <img src="assets/img/component-icon.svg" alt="Logo">
+                </div>
+                <ul class="category-list" id="categoryList">
+                    <!-- Categories will be injected here -->
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <div class="sidebar-toggle" id="sidebarToggle">
+                        <i></i>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search components..." id="searchInput">
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="builder-btn-wrap">
+                        <a href="builder.html" class="builder-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                            </svg>
+                            <span>Builder Tool</span>
+                        </a>
+                    </div>
+                    <div class="stats-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 21v-7m4 7V10m4 7V6m4 15V14m4 7V10" />
+                        </svg>
+                        <span><span id="totalCount" class="fw-bold">0</span> Components</span>
+                    </div>
+            </header>
+
+            <section id="contentArea">
+                <div class="section-header">
+                    <h2 id="currentCategoryTitle">All Components</h2>
+                    <p id="currentCategoryDesc" class="text-muted">Discover our curated collection of high-performance
+                        UI elements.</p>
+                </div>
+
+                <div class="component-grid" id="componentGrid">
+                    <!-- Cards will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const components = [
+            { id: 'Banners/home-video-hero', name: 'Home Video Hero', category: 'Banners', desc: 'Full-screen video background with animated text reveal.' },
+            { id: 'Banners/about-banner', name: 'About Banner', category: 'Banners', desc: 'Premium image hero with elegant typography.' },
+            { id: 'Banners/choose-it-cta', name: 'Choose It CTA', category: 'Banners', desc: 'High-impact call-to-action banner with responsive backgrounds.' },
+            { id: 'Brand/our-story', name: 'Our Story', category: 'Brand', desc: 'Interactive story section with overlapping text.' },
+            { id: 'Brand/brand-reveal', name: 'Brand Reveal', category: 'Brand', desc: 'Scroll-triggered text reveal with rotating visual element.' },
+            { id: 'Brand/legacy-timeline', name: 'Legacy Timeline', category: 'Brand', desc: 'Year-by-year history timeline with tabbed navigation.' },
+            { id: 'Brand/company-showcase', name: 'Company Showcase', category: 'Brand', desc: 'Glassmorphic content card over image masonry.' },
+            { id: 'Sections/smart-feature-scroll', name: 'Smart Feature Scroll', category: 'Sections', desc: 'Pinning section with animated feature cards on scroll.' },
+            { id: 'Sections/category-grid', name: 'Category Grid', category: 'Sections', desc: 'Balanced card grid for browsing product categories.' },
+            { id: 'Sections/showcase-grid', name: 'Showcase Grid', category: 'Sections', desc: 'Premium product showcase with hover reveal effects.' },
+            { id: 'Sections/testimonial-slider', name: 'Testimonial Slider', category: 'Sections', desc: 'Elegant centered testimonial slider using Swiper.js.' },
+            { id: 'Sections/contact-section', name: 'Contact Section', category: 'Sections', desc: 'Combined split layout for contact info and primary form.' },
+            { id: 'Banners/visit-showroom-cta', name: 'Visit Showroom CTA', category: 'Banners', desc: 'High-impact CTA section with parallax card effects.' },
+            { id: 'Elements/product-card', name: 'Premium Product Card', category: 'Elements', desc: 'Elegant card design with price and quick-add action.' },
+            { id: 'Navigation/main-header', name: 'Fanzart Main Header', category: 'Navigation', desc: 'Comprehensive navbar with mega-menu and mobile drawer.' },
+            { id: 'Navigation/main-footer', name: 'Main Footer', category: 'Navigation', desc: 'Multi-column dark footer with contact and legal links.' },
+            { id: 'header', name: 'Standard Navbar', category: 'Navigation', desc: 'Main navigation with logo, links, and cart toggle.' },
+            { id: 'header-centered', name: 'Centered Navbar', category: 'Navigation', desc: 'Clean centered layout for minimalist websites.' },
+            { id: 'hero', name: 'Classic Hero', category: 'Banners', desc: 'Banner section with title, description, and CTA.' },
+            { id: 'button', name: 'Interactive Buttons', category: 'Elements', desc: 'Various button styles including primary and secondary.' },
+            { id: 'features', name: 'Icon Features', category: 'Sections', desc: 'Horizontal list of USP icons with text.' },
+            { id: 'testimonials', name: 'User Feedback', category: 'Sections', desc: 'Swiper carousel with user feedback cards.' },
+            { id: 'product', name: 'Product Details', category: 'Sections', desc: 'Main product section with images and form.' },
+            { id: 'nature', name: 'Sticky Content', category: 'Sections', desc: 'Layout with sticky left content and right scrolling cards.' },
+            { id: 'footer', name: 'Mega Footer', category: 'Footers', desc: 'Bottom section with logo, social links, and copyrights.' },
+            { id: 'footer-minimal', name: 'Minimal Footer', category: 'Footers', desc: 'Simplified bottom section for landing pages.' },
+            { id: 'Simmr/header', name: 'Simmr Header', category: 'Simmr', desc: 'Navbar with country selector and mega-menu.' },
+            { id: 'Simmr/hero-banner', name: 'Simmr Hero', category: 'Simmr', desc: 'Full-width banner with centered text and CTA.' },
+            { id: 'Simmr/product-feature', name: 'Simmr Product Story', category: 'Simmr', desc: 'Clean product intro with high-quality imagery.' },
+            { id: 'Simmr/perfect-for-grid', name: 'Simmr Perfect For', category: 'Simmr', desc: 'Tiled grid of lifestyle scenarios.' },
+            { id: 'Simmr/kitchen-partner', name: 'Simmr Partner Table', category: 'Simmr', desc: 'Detailed table for technical comparison.' },
+            { id: 'Simmr/eat-section', name: 'Simmr Cuisine Grid', category: 'Simmr', desc: 'World cuisine categories with hover effects.' },
+            { id: 'Simmr/smart-cooking', name: 'Simmr Smart Tech', category: 'Simmr', desc: 'Highlighting smart features with image backgrounds.' },
+            { id: 'Simmr/cook-connect', name: 'Simmr Cook Connect', category: 'Simmr', desc: 'Video carousel of world-class recipes.' },
+            { id: 'Simmr/footer', name: 'Simmr Footer', category: 'Simmr', desc: 'Clean dark footer with social links.' }
+
+        ];
+
+        // Sample preview image URL (using the generated image if possible, or a placeholder)
+        const PREVIEW_IMG = "component_placeholder_preview_1769600993058.png";
+
+        const categories = [...new Set(components.map(c => c.category))];
+        let currentTab = 'All';
+        let itemsToShow = 8;
+        const INCREMENT = 8;
+        let isLoading = false;
+
+        function showToast(message) {
+            const toast = $(`<div class="toast-message">${message}</div>`);
+            $('#toastContainer').append(toast);
+            setTimeout(() => {
+                toast.fadeOut(() => toast.remove());
+            }, 3000);
+        }
+
+        const categoryIcons = {
+            'All': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>',
+            'Banners': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
+            'Brand': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>',
+            'Sections': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14H3"></path><path d="M21 8H3"></path><path d="M21 20H3"></path></svg>',
+            'Elements': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>',
+            'Navigation': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>',
+            'Footers': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 19H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2z"></path><line x1="12" y1="11" x2="12" y2="19"></line></svg>',
+            'Simmr': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>'
+        };
+
+        function renderCategories() {
+            const list = $('#categoryList');
+            list.empty();
+
+            list.append(`
+                <li class="category-item">
+                    <a href="#" class="category-link ${currentTab === 'All' ? 'active' : ''}" data-cat="All">
+                        <i>${categoryIcons['All']}</i>
+                        <span>All Items</span>
+                    </a>
+                </li>
+            `);
+
+            categories.forEach(cat => {
+                const icon = categoryIcons[cat] || `<i>${cat.charAt(0)}</i>`;
+                list.append(`
+                    <li class="category-item">
+                        <a href="#" class="category-link ${currentTab === cat ? 'active' : ''}" data-cat="${cat}">
+                            <i>${icon}</i>
+                            <span>${cat}</span>
+                        </a>
+                    </li>
+                `);
+            });
+        }
+
+
+
+        function renderComponents(filter = 'All', search = '', append = false) {
+            const grid = $('#componentGrid');
+            if (!append) {
+                grid.empty();
+                if (filter === 'All') itemsToShow = 8;
+                else itemsToShow = components.length;
+            }
+
+            const customPreviews = JSON.parse(localStorage.getItem('comp_previews') || '{}');
+
+            let filtered = components;
+            if (filter !== 'All') {
+                filtered = components.filter(c => c.category === filter);
+            }
+            if (search) {
+                filtered = filtered.filter(c =>
+                    c.name.toLowerCase().includes(search.toLowerCase()) ||
+                    c.desc.toLowerCase().includes(search.toLowerCase())
+                );
+            }
+
+            $('#totalCount').text(filtered.length);
+            $('#currentCategoryTitle').text(filter === 'All' ? 'All Components' : filter);
+
+            const displayList = filter === 'All' && !search ? filtered.slice(append ? itemsToShow - INCREMENT : 0, itemsToShow) : filtered;
+
+            displayList.forEach((comp, index) => {
+                const previewImg = customPreviews[comp.id] || PREVIEW_IMG;
+                grid.append(`
+                    <div class="comp-card" style="animation-delay: ${index * 0.05}s">
+                        <div class="comp-preview">
+                            <img src="${previewImg}" alt="${comp.name}">
+                            <button class="change-img-btn" onclick="changePreview('${comp.id}')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            </button>
+                        </div>
+                        <div class="comp-details">
+                            <h5>${comp.name}</h5>
+                            <p>${comp.desc}</p>
+                            <div class="comp-actions">
+                                <a href="viewer.html?comp=${comp.id}" class="btn-comp btn-view">View</a>
+                                <a href="test-component.html?comp=${comp.id}" target="_blank" class="btn-comp btn-icon" title="Open in new tab">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+            isLoading = false;
+        }
+
+        function handleInfiniteScroll() {
+            if (currentTab !== 'All' || $('#searchInput').val()) return;
+            if (isLoading) return;
+
+            if ($(window).scrollTop() + $(window).height() > $(document).height() - 200) {
+                if (itemsToShow < components.length) {
+                    isLoading = true;
+                    itemsToShow += INCREMENT;
+                    renderComponents('All', '', true);
+                }
+            }
+        }
+
+        function changePreview(id) {
+            const current = JSON.parse(localStorage.getItem('comp_previews') || '{}');
+            const newUrl = prompt("Enter new image URL for this component preview:", current[id] || "");
+            if (newUrl !== null) {
+                current[id] = newUrl;
+                localStorage.setItem('comp_previews', JSON.stringify(current));
+                renderComponents(currentTab, $('#searchInput').val());
+                showToast("Preview image updated! 🖼️");
+            }
+        }
+
+        $(document).ready(function () {
+            renderCategories();
+            renderComponents();
+
+            $(window).on('scroll', handleInfiniteScroll);
+
+            // Sidebar Toggle
+            $('#sidebarToggle').on('click', function () {
+                $('body').toggleClass('sidebar-closed');
+                const isClosed = $('body').hasClass('sidebar-closed');
+                showToast(isClosed ? "Sidebar hidden" : "Sidebar visible");
+            });
+
+            $(document).on('click', '.category-link', function (e) {
+                e.preventDefault();
+                currentTab = $(this).data('cat');
+                $('.category-link').removeClass('active');
+                $(this).addClass('active');
+                renderComponents(currentTab, $('#searchInput').val());
+
+                if (window.innerWidth <= 768) {
+                    $('body').addClass('sidebar-closed');
+                }
+            });
+
+            $('#searchInput').on('input', function () {
+                renderComponents(currentTab, $(this).val());
+            });
+
+            // Initial Toast
+            setTimeout(() => showToast("Welcome to Component Lib! ✨"), 500);
+        });
+    </script>
+</body>
+
+
+</html>

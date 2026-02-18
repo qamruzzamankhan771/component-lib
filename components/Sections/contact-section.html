@@ -1,0 +1,106 @@
+<section class="contact-section-wrapper">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-5">
+                <div class="contact-info-panel" data-aos="fade-right">
+                    <h2 class="title42 txtDark">Let's Design Your Comfort.</h2>
+                    <p class="font_18 txtDarkLight mb-5">Have a spatial challenge or a signature project? Talk to our
+                        consultants.</p>
+
+                    <ul class="contact-details-list">
+                        <li>
+                            <div class="icon">📍</div>
+                            <div class="text">
+                                <h6>Headquarters</h6>
+                                <p>Fanzart House, Bangalore, India</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">📞</div>
+                            <div class="text">
+                                <h6>Call Us</h6>
+                                <p>+91 90660 19900</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">✉️</div>
+                            <div class="text">
+                                <h6>Email</h6>
+                                <p>info@fanzartfans.com</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 offset-lg-1">
+                <div class="contact-form-card" data-aos="fade-left">
+                    <form id="contactForm">
+                        <div class="mb-4">
+                            <label class="form-label">I am a</label>
+                            <select class="form-select custom-select">
+                                <option>Customer</option>
+                                <option>Architect</option>
+                                <option>Interior Designer</option>
+                                <option>Dealer</option>
+                            </select>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="John Doe">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="john@example.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="+91 00000 00000">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="4" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btns btnDark w-100">
+                                    <div class="bg"></div>
+                                    <div class="btnText">
+                                        <span>Send Message</span>
+                                        <span>Send Message</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            function initAOS() {
+                if (typeof AOS !== 'undefined') {
+                    AOS.init({
+                        duration: 1000,
+                        once: true
+                    });
+                }
+            }
+
+            if (typeof AOS === 'undefined') {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://unpkg.com/aos@next/dist/aos.css';
+                document.head.appendChild(link);
+
+                const script = document.createElement('script');
+                script.src = "https://unpkg.com/aos@next/dist/aos.js";
+                script.onload = initAOS;
+                document.head.appendChild(script);
+            } else {
+                initAOS();
+            }
+        })();
+    </script>
+</section>

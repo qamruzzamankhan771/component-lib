@@ -1,0 +1,203 @@
+@use "../../variables" as *;
+@use "utils" as *;
+
+.eat__section {
+    padding-block: 120px 386px;
+    position: relative;
+
+    @media screen and (max-width: 991px) {
+        padding-block: 70px;
+    }
+
+    .eat_content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        p {
+            max-width: 442px;
+            text-align: center;
+        }
+    }
+
+    .eat__wrap {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        top: 0;
+        left: 0;
+        padding-top: 34px;
+        z-index: 1;
+
+        @media screen and (max-width: 991px) {
+            position: relative;
+        }
+
+        .eat_list {
+            height: 100%;
+            width: 100%;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            padding-bottom: 340px;
+
+            @media screen and (max-width: 991px) {
+                flex-wrap: wrap;
+                padding-bottom: 0px;
+            }
+
+            li {
+                position: relative;
+
+                .img_wrap {
+                    height: 200px;
+                    width: 200px;
+                    position: relative;
+
+                    @media screen and (max-width: 1024px) {
+                        width: 174px;
+                    }
+
+                    @media screen and (max-width: 991px) {
+                        height: 120px;
+                        width: 116px;
+                    }
+
+                    .normal_img,
+                    .hover_img {
+                        height: 100%;
+                        width: 100%;
+                        transition: all 0.3s ease;
+                    }
+
+                    .hover_img {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        opacity: 0;
+                        transform: rotate(-15deg);
+
+                        @media screen and (max-width: 767px) {
+                            transform: rotate(0deg);
+                        }
+                    }
+
+                    &:hover {
+                        .normal_img {
+                            opacity: 0;
+                        }
+
+                        .hover_img {
+                            opacity: 1;
+                        }
+                    }
+                }
+
+                &:nth-child(2) {
+                    top: 200px;
+
+                    @media screen and (max-width: 991px) {
+                        top: 0px;
+                    }
+                }
+
+                &:nth-child(3) {
+                    top: 304px;
+
+                    @media screen and (max-width: 991px) {
+                        top: 0px;
+                    }
+                }
+
+                &:nth-child(4) {
+                    top: 200px;
+
+                    @media screen and (max-width: 991px) {
+                        top: 0px;
+                    }
+                }
+
+                &:nth-child(5) {
+                    right: -80px;
+
+                    @media screen and (max-width: 991px) {
+                        right: 0px;
+                    }
+                }
+
+                &.animated:nth-child(1) {
+                    animation: moveLeftToRight 1s ease forwards;
+                }
+
+                &.animated:nth-child(2),
+                &.animated:nth-child(4) {
+                    animation: moveRightToLeft 1s ease forwards;
+                }
+
+                &.animated:nth-child(3) {
+                    animation: moveBottomToTop 2s ease forwards;
+                }
+
+                &.animated:nth-child(5) {
+                    animation: moveRightToLeft 2s ease forwards;
+                }
+            }
+        }
+    }
+
+    &.show-hover {
+        .eat__wrap {
+            .eat_list {
+                li {
+                    .img_wrap {
+                        .hover_img {
+                            opacity: 1;
+                        }
+
+                        .normal_img {
+                            opacity: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes moveLeftToRight {
+    0% {
+        transform: translateX(-50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0) rotate(15deg);
+        opacity: 1;
+    }
+}
+
+@keyframes moveRightToLeft {
+    0% {
+        transform: translateX(50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0) rotate(15deg);
+        opacity: 1;
+    }
+}
+
+@keyframes moveBottomToTop {
+    0% {
+        transform: translateY(50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0) rotate(15deg);
+        opacity: 1;
+    }
+}

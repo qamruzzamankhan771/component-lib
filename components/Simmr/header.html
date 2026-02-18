@@ -1,0 +1,144 @@
+<header class="header__section">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="javascript:void(0)">
+                <img src="assets/img/simmr/header/simmr.svg" alt="Simmr" />
+            </a>
+            <div class="country_ct_wrap">
+                <a class="contactus__btn" href="javascript:void(0)"> Contact Us </a>
+                <div class="country">
+                    <div class="country__flag" id="countryFlag">
+                        <img class="flag" id="flag" src="assets/img/simmr/header/india.svg" />
+                    </div>
+                    <div class="country__dropdown">
+                        <span>COUNTRY</span>
+                        <div class="country__radio">
+                            <input type="radio" name="country" value="india" id="india" checked />
+                            <label for="india">
+                                <img class="flag" src="assets/img/simmr/header/india.svg" /><span>India</span></label>
+                        </div>
+                        <div class="country__radio">
+                            <input type="radio" name="country" value="usa" id="usa" />
+                            <label for="usa">
+                                <img class="flag" src="assets/img/simmr/header/usa.svg" />
+                                <span>USA</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedHeaderContent" aria-controls="navbarSupportedHeaderContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedHeaderContent">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Technology</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Simmr</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Let’s Simmr</a>
+                    </li>
+                    <li class="nav-item mobile-only-country">
+                        <div class="country mobile__country">
+                            <div class="country__flag" id="countryFlagMob">
+                                <img class="flag" id="Mobflag" src="assets/img/simmr/header/india.svg" />
+                                <span>Country</span>
+                            </div>
+                        </div>
+                        <div class="country__dropdown mobile__dropdown">
+                            <div class="country__radio mob_radio">
+                                <input type="radio" name="mobcountry" value="india" id="mobindia" checked />
+                                <label for="mobindia">
+                                    <img class="flag"
+                                        src="assets/img/simmr/header/india.svg" /><span>India</span></label>
+                            </div>
+                            <div class="country__radio mob_radio">
+                                <input type="radio" name="mobcountry" value="usa" id="mobusa" />
+                                <label for="mobusa">
+                                    <img class="flag" src="assets/img/simmr/header/usa.svg" />
+                                    <span>USA</span></label>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    (function () {
+        const initHeader = () => {
+            //country dropdown desktop
+            if (window.innerWidth > 1020) {
+                document.querySelectorAll(".country__radio").forEach(function (element) {
+                    element.addEventListener("click", function () {
+                        const flag = element.querySelector(".flag").getAttribute("src");
+                        const mainFlag = document.getElementById("flag");
+                        if (mainFlag) mainFlag.setAttribute("src", flag);
+                    });
+                });
+
+                const countryFlag = document.getElementById("countryFlag");
+                const dropdown = document.querySelector(".country__dropdown");
+
+                if (countryFlag && dropdown) {
+                    countryFlag.addEventListener("click", function (event) {
+                        dropdown.classList.toggle("dropactive");
+                        countryFlag.classList.toggle("rotateimg");
+                        event.stopPropagation();
+                    });
+                    document.addEventListener("click", function () {
+                        if (dropdown.classList.contains("dropactive")) {
+                            dropdown.classList.remove("dropactive");
+                            countryFlag.classList.remove("rotateimg");
+                        }
+                    });
+                }
+            }
+
+            //country mobile dropdown
+            if (window.innerWidth < 1020) {
+                document.querySelectorAll(".mob_radio").forEach(function (element) {
+                    element.addEventListener("click", function () {
+                        const flag = element.querySelector(".flag").getAttribute("src");
+                        const mobFlag = document.getElementById("Mobflag");
+                        if (mobFlag) mobFlag.setAttribute("src", flag);
+                    });
+                });
+
+                const countryFlagMob = document.getElementById("countryFlagMob");
+                const dropdownMob = document.querySelector(".mobile__dropdown");
+
+                if (countryFlagMob && dropdownMob) {
+                    countryFlagMob.addEventListener("click", function (event) {
+                        dropdownMob.classList.toggle("dropactive");
+                        countryFlagMob.classList.toggle("rotateimg");
+                        event.stopPropagation();
+                    });
+                    document.addEventListener("click", function () {
+                        if (dropdownMob.classList.contains("dropactive")) {
+                            dropdownMob.classList.remove("dropactive");
+                            countryFlagMob.classList.remove("rotateimg");
+                        }
+                    });
+                }
+            }
+        };
+
+        if (document.readyState === 'complete') {
+            initHeader();
+        } else {
+            window.addEventListener('load', initHeader);
+        }
+    })();
+</script>

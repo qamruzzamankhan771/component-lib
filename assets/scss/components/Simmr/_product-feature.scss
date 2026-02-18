@@ -1,0 +1,30 @@
+@use "../../variables" as *;
+@use "utils" as *;
+
+.simmr_product__wrapper {
+    position: relative;
+
+    .largeImg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        @media screen and (max-width: 767px) {
+            height: 676px;
+        }
+    }
+
+    .wrap {
+        max-width: 736px;
+        margin: 0 auto;
+        text-align: center;
+        position: absolute;
+        top: 104px;
+        left: 0;
+        right: 0;
+
+        @media screen and (max-width: 767px) {
+            top: 70px;
+        }
+    }
+}
